@@ -1,0 +1,21 @@
+name: Build
+
+# A failed Cloudflare build is silent (the old version keeps serving), so
+# catch broken builds on the PR before they reach main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build

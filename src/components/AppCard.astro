@@ -17,7 +17,10 @@ const shots = app.screenshots.slice(0, 4);
 ---
 <article
   id={app.slug}
-  class="grid items-center gap-6 md:gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+  class:list={[
+    'grid items-center gap-6 md:gap-12',
+    flip ? 'md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]' : 'md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]',
+  ]}
   aria-labelledby={`${app.slug}-title`}
 >
   <div class:list={['flex flex-col gap-4', flip && 'md:order-2']}>
