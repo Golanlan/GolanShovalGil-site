@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppCard from '../components/AppCard.astro';
+import Text from '../components/Text.astro';
+import { site, about } from '../data/site';
+import { apps } from '../data/apps';
+
+const { github, linkedin } = site.links;
+---
+<Layout>
+  <!-- Hero -->
+  <section class="wrap pt-14 pb-16 sm:pt-24 sm:pb-24" aria-labelledby="hero-title">
+    <p class="eyebrow mb-5">{site.name} · {site.role}</p>
+    <h1 id="hero-title" class="max-w-[22ch] text-[2.4rem] leading-[1.08] sm:text-6xl font-extrabold">
+      <Text text={site.headline} />
+    </h1>
+    <p class="mt-6 max-w-[60ch] text-lg sm:text-xl text-muted">
+      <Text text={site.intro} />
+    </p>
+    {site.platforms.length > 0 && (
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label="Platforms">
+        {site.platforms.map((p) => <li class="chip"><Text text={p} /></li>)}
+      </ul>
+    )}
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#apps" class="btn btn-primary">See my apps</a>
+      <a href={site.cvPdf} class="btn" download>Download CV</a>
+      {github && <a href={github} class="btn" rel="noopener me">GitHub</a>}
+      {linkedin && <a href={linkedin} class="btn" rel="noopener me">LinkedIn</a>}
+    </div>
+  </section>
+
+  <!-- Apps -->
+  <section id="apps" class="border-t border-line bg-surface/50" aria-labelledby="apps-title">
+    <div class="wrap py-16 sm:py-24">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="apps-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Apps I built</h2>
+      <div class="mt-12 flex flex-col gap-20 sm:gap-28">
+        {apps.map((app, i) => <AppCard app={app} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- About / skills -->
+  <section id="about" class="border-t border-line" aria-labelledby="about-title">
+    <div class="wrap grid gap-10 py-16 sm:py-24 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">How I work</h2>
+        <p class="mt-5 text-lg text-muted"><Text text={about.paragraph} /></p>
+      </div>
+      <dl class="grid gap-6 sm:grid-cols-3 md:pt-10">
+        {about.skills.filter((g) => g.items.length > 0).map((g) => (
+          <div>
+            <dt class="eyebrow mb-3">{g.group}</dt>
+            <dd>
+              <ul class="flex flex-wrap gap-2">
+                {g.items.map((s) => <li class="chip"><Text text={s} /></li>)}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-line bg-ink text-bg" aria-labelledby="contact-title">
+    <div class="wrap py-16 sm:py-24">
+      <p class="eyebrow !text-bg/70">Contact</p>
+      <h2 id="contact-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Let’s build something.</h2>
+      <p class="mt-8 text-2xl sm:text-5xl font-extrabold break-words">
+        {site.email ? (
+          <a href={`mailto:${site.email}`} class="underline decoration-2 underline-offset-[0.2em] hover:decoration-[var(--color-accent)]">
+            {site.email}
+          </a>
+        ) : (
+          <span class="todo">[TODO email]</span>
+        )}
+      </p>
+      <ul class="mt-10 flex flex-wrap gap-3">
+        <li>
+          {github ? <a href={github} class="btn" rel="noopener me">GitHub</a> : <span class="todo">[TODO GitHub link]</span>}
+        </li>
+        <li>
+          {linkedin ? <a href={linkedin} class="btn" rel="noopener me">LinkedIn</a> : <span class="todo">[TODO LinkedIn link]</span>}
+        </li>
+        <li><a href={site.cvPdf} class="btn" download>Download CV</a></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

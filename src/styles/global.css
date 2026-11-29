@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens: the single place to retheme the site.
+   Direction: "Device gallery". Quiet neutral canvas, one vivid accent,
+   framed phone screenshots carry the page. Light + dark.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-ink: #0d1117;
+  --color-muted: #4b5563;
+  --color-line: #e1e4ea;
+  --color-accent: #1f4fff;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #e6ecff;
+  --color-bezel: #111318;
+  --color-todo: #a4370a;
+  --color-todo-bg: #fff1e6;
+
+  --radius-phone: 2.25rem;
+  --shadow-phone: 0 1px 2px rgb(13 17 23 / 0.06), 0 12px 32px -8px rgb(13 17 23 / 0.22), 0 32px 64px -24px rgb(31 79 255 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b0d12;
+    --color-surface: #141821;
+    --color-ink: #e9ecf2;
+    --color-muted: #a7afbd;
+    --color-line: #262c38;
+    --color-accent: #8aa4ff;
+    --color-accent-ink: #0b0d12;
+    --color-accent-soft: #1a2240;
+    --color-bezel: #2a2f3a;
+    --color-todo: #ffb38a;
+    --color-todo-bg: #3a1f10;
+    --shadow-phone: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 32px 64px -24px rgb(138 164 255 / 0.18);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .wrap { padding-inline: 2rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    padding-inline: 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 150ms, background-color 150ms, transform 150ms;
+  }
+  .btn:hover { border-color: var(--color-accent); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.2rem;
+    padding-inline: 0.65rem;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .todo {
+    background: var(--color-todo-bg);
+    color: var(--color-todo);
+    border-radius: 4px;
+    padding-inline: 0.2em;
+  }
+
+  /* Horizontal scroll-snap strip for screenshots on phones. */
+  .shot-strip {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-block: 1.5rem 2rem;
+    padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+    scrollbar-width: none;
+  }
+  .shot-strip::-webkit-scrollbar { display: none; }
+  .shot-strip > * { scroll-snap-align: center; flex: 0 0 auto; }
+  @media (min-width: 48rem) {
+    .shot-strip {
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+      justify-content: center;
+    }
+    .shot-strip > * { flex: 1 1 0; max-inline-size: 15rem; }
+  }
+}
+
+/* Print: used by /cv/ and the generated PDF. */
+@media print {
+  @page { size: A4; margin: 14mm 14mm; }
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-ink: #000000;
+    --color-muted: #333333;
+    --color-line: #cccccc;
+    --color-accent: #1f4fff;
+    --color-accent-soft: #eef1ff;
+    color-scheme: light;
+  }
+  html { font-size: 10.5pt; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .print-break-avoid { break-inside: avoid; }
+}

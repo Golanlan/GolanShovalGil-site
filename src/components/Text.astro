@@ -1,0 +1,10 @@
+---
+// Renders text and highlights any "[TODO …]" placeholder so gaps are obvious
+// on the live page instead of silently looking finished.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const parts = text.split(/(\[TODO[^\]]*\])/g).filter(Boolean);
+---
+{parts.map((p) => (p.startsWith('[TODO') ? <span class="todo">{p}</span> : p))}

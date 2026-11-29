@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Text from '../components/Text.astro';
+import { site } from '../data/site';
+import { cv } from '../data/cv';
+
+const contact = [
+  site.email && { href: `mailto:${site.email}`, label: site.email },
+  site.links.github && { href: site.links.github, label: site.links.github.replace(/^https?:\/\/(www\.)?/, '') },
+  site.links.linkedin && { href: site.links.linkedin, label: site.links.linkedin.replace(/^https?:\/\/(www\.)?/, '') },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<Layout title={`CV · ${site.name}`} description={`CV of ${site.name}, ${site.role}.`}>
+  <article class="wrap max-w-3xl py-12 sm:py-16 print:py-0 print:px-0">
+    <div class="no-print mb-10 flex flex-wrap gap-3">
+      <a href={site.cvPdf} class="btn btn-primary" download>Download PDF</a>
+      <a href="/" class="btn">Back to home</a>
+    </div>
+
+    <header class="border-b border-line pb-6">
+      <h1 class="text-4xl font-extrabold print:text-3xl">{site.name}</h1>
+      <p class="mt-1 text-lg font-semibold text-muted">{site.role}</p>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {contact.length > 0
+          ? contact.map((c) => (
+              <li><a href={c.href} class="underline underline-offset-4">{c.label}</a></li>
+            ))
+          : <li class="todo">[TODO email, GitHub, LinkedIn]</li>}
+      </ul>
+    </header>
+
+    <section class="mt-8" aria-labelledby="cv-summary">
+      <h2 id="cv-summary" class="eyebrow mb-2">Summary</h2>
+      <p><Text text={cv.summary} /></p>
+    </section>
+
+    {cv.experience.length > 0 && (
+      <section class="mt-8" aria-labelledby="cv-experience">
+        <h2 id="cv-experience" class="eyebrow mb-4">Experience</h2>
+        <ol class="flex flex-col gap-6">
+          {cv.experience.map((e) => (
+            <li class="print-break-avoid">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="text-lg font-bold">
+                  <Text text={e.title} /> · <Text text={e.company} />
+                </h3>
+                <p class="font-mono text-sm text-muted">
+                  <Text text={e.start} /> – <Text text={e.end ?? 'Present'} />
+                </p>
+              </div>
+              {e.location && <p class="text-sm text-muted"><Text text={e.location} /></p>}
+              {e.bullets.length > 0 && (
+                <ul class="mt-2 list-disc ps-5 marker:text-muted">
+                  {e.bullets.map((b) => <li><Text text={b} /></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {cv.education.length > 0 && (
+      <section class="mt-8" aria-labelledby="cv-education">
+        <h2 id="cv-education" class="eyebrow mb-4">Education</h2>
+        <ul class="flex flex-col gap-3">
+          {cv.education.map((ed) => (
+            <li class="print-break-avoid flex flex-wrap items-baseline justify-between gap-x-4">
+              <div>
+                <p class="font-bold"><Text text={ed.degree} /></p>
+                <p class="text-muted"><Text text={ed.school} />{ed.note && <> · <Text text={ed.note} /></>}</p>
+              </div>
+              {(ed.start || ed.end) && (
+                <p class="font-mono text-sm text-muted">{[ed.start, ed.end].filter(Boolean).join(' – ')}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {cv.skills.length > 0 && (
+      <section class="mt-8 print-break-avoid" aria-labelledby="cv-skills">
+        <h2 id="cv-skills" class="eyebrow mb-3">Skills</h2>
+        <dl class="grid gap-2 sm:grid-cols-[10rem_1fr]">
+          {cv.skills.map((g) => (
+            <>
+              <dt class="font-semibold"><Text text={g.group} /></dt>
+              <dd class="text-muted">{g.items.map((s, i) => <>{i > 0 && ', '}<Text text={s} /></>)}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {cv.languages.length > 0 && (
+      <section class="mt-8 print-break-avoid" aria-labelledby="cv-languages">
+        <h2 id="cv-languages" class="eyebrow mb-3">Languages</h2>
+        <ul class="flex flex-wrap gap-x-6 gap-y-1">
+          {cv.languages.map((l) => (
+            <li><span class="font-semibold"><Text text={l.name} /></span> <span class="text-muted">(<Text text={l.level} />)</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Layout>
