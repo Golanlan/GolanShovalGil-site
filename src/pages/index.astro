@@ -10,7 +10,7 @@ const { github, linkedin } = site.links;
 ---
 <Layout>
   <!-- Hero -->
-  <section class="wrap pt-14 pb-16 sm:pt-24 sm:pb-24" aria-labelledby="hero-title">
+  <section class="hero-bg" aria-labelledby="hero-title"><div class="wrap pt-14 pb-16 sm:pt-24 sm:pb-24">
     <p class="eyebrow mb-5">{site.name} · {site.role}</p>
     <h1 id="hero-title" class="max-w-[22ch] text-[2.4rem] leading-[1.08] sm:text-6xl font-extrabold">
       <Text text={site.headline} />
@@ -29,7 +29,7 @@ const { github, linkedin } = site.links;
       {github && <a href={github} class="btn" rel="noopener me">GitHub</a>}
       {linkedin && <a href={linkedin} class="btn" rel="noopener me">LinkedIn</a>}
     </div>
-  </section>
+  </div></section>
 
   <!-- AI -->
   <section id="ai" class="border-t border-line" aria-labelledby="ai-title">
@@ -43,7 +43,7 @@ const { github, linkedin } = site.links;
 
       <div class="mt-12 grid gap-6 md:grid-cols-2">
         {aiBlocks.map((b) => (
-          <article class="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <article class="lift-card rounded-3xl border border-line bg-surface p-6 sm:p-8">
             <h3 class="text-xl sm:text-2xl font-extrabold"><Text text={b.title} /></h3>
             <p class="mt-2 text-muted"><Text text={b.lead} /></p>
             <ul class="mt-5 flex flex-col gap-3">
@@ -63,7 +63,7 @@ const { github, linkedin } = site.links;
           <h3 class="mt-14 text-xl font-extrabold">AI side projects</h3>
           <ul class="mt-5 grid gap-4 md:grid-cols-3">
             {sideProjects.map((p) => (
-              <li class="flex flex-col gap-3 rounded-2xl border border-line p-5">
+              <li class="lift-card flex flex-col gap-3 rounded-2xl border border-line bg-surface/60 p-5">
                 <p class="font-bold">
                   {p.url ? <a href={p.url} class="underline underline-offset-4" rel="noopener">{p.name}</a> : p.name}
                 </p>

@@ -10,7 +10,7 @@ interface Props {
 }
 const { src, alt, variant = 'browser' } = Astro.props;
 ---
-<figure class:list={['browser', variant === 'tablet' && 'tablet']}>
+<figure class:list={['browser', 'lift', variant === 'tablet' && 'tablet']}>
   {variant === 'browser' && <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>}
   <Picture
     src={src}
@@ -20,7 +20,7 @@ const { src, alt, variant = 'browser' } = Astro.props;
     sizes="(min-width: 48rem) 40rem, 92vw"
     loading="lazy"
     decoding="async"
-    class="block w-full h-auto"
+    class="shot-in block w-full h-auto"
   />
 </figure>
 
@@ -53,6 +53,8 @@ const { src, alt, variant = 'browser' } = Astro.props;
     border-radius: 50%;
     background: var(--color-line);
   }
+  .browser :global(picture) { overflow: hidden; }
+  .tablet :global(picture) { border-radius: 0.95rem; }
   .browser :global(picture),
   .browser :global(img) {
     display: block;

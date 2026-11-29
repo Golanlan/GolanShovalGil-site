@@ -30,7 +30,7 @@ const nav = [
 <html lang={site.lang} dir={site.dir}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -51,19 +51,19 @@ const nav = [
       >Skip to content</a
     >
 
-    <header class="no-print sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
+    <header class="glass-bar no-print sticky top-0 z-40">
       <div class="wrap flex h-16 items-center justify-between gap-3">
         <a href="/" class="font-extrabold tracking-tight text-[1.05rem] whitespace-nowrap min-h-11 inline-flex items-center">
           <span class="max-[400px]:hidden">{site.name}</span>
           <span class="hidden max-[400px]:inline">{site.name.split(' ')[0]}</span>
         </a>
         <nav aria-label="Main">
-          <ul class="flex items-center gap-0.5 sm:gap-2 text-[0.95rem] font-semibold">
+          <ul class="glass-pill flex items-center gap-0.5 sm:gap-1 text-[0.95rem] font-semibold">
             {nav.map((item) => (
               <li>
                 <a
                   href={item.href}
-                  class="inline-flex min-h-11 items-center rounded-full px-2.5 sm:px-3.5 text-muted hover:text-ink hover:bg-surface transition-colors"
+                  class="press inline-flex min-h-11 items-center rounded-full px-2.5 sm:px-3.5 text-muted hover:text-ink hover:bg-surface/80 transition-colors"
                   aria-current={path === item.href ? 'page' : undefined}
                 >
                   {item.label}
@@ -80,7 +80,7 @@ const nav = [
     </main>
 
     <footer class="no-print border-t border-line">
-      <div class="wrap flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted">
+      <div class="wrap safe-bottom flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted">
         <p>© {year} {site.name}</p>
         <p><a href="/cv/" class="underline underline-offset-4 hover:text-ink">CV</a></p>
       </div>

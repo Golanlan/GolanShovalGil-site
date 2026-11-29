@@ -26,6 +26,8 @@ export interface App {
   url?: string; // public web link, if any
   screenshots: { src: ImageMetadata; alt: string }[]; // alt is required
   demoVideo?: string; // YouTube/Vimeo URL, optional
+  /** Highlight this app with the animated accent border around its screenshot. */
+  featured?: boolean;
   description?: string; // 2–4 sentences: problem, what I built, result
 }
 
@@ -56,6 +58,7 @@ export const apps: App[] = [
     builtWith: ['Claude Code'],
     platforms: ['web'],
     media: 'browser',
+    featured: true,
     screenshots: [
       { src: havenwoodGlade, alt: 'Havenwood: the player in a red gnome hat on a flowery forest path under storybook trees' },
       { src: havenwoodSunset, alt: 'Havenwood: a sunset glade with purple and green trees, fireflies and floating bubbles' },
