@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. One rule per line: <from> <to> 301
+# Add a rule here whenever a URL moves, e.g.
+# /resume/ /cv/ 301
+/resume /cv/ 301

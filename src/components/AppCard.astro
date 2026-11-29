@@ -1,0 +1,84 @@
+---
+import type { App } from '../data/apps';
+import PhoneFrame from './PhoneFrame.astro';
+import BrowserFrame from './BrowserFrame.astro';
+import StoreBadges from './StoreBadges.astro';
+import Text from './Text.astro';
+
+interface Props {
+  app: App;
+  index: number;
+}
+const { app, index } = Astro.props;
+const flip = index % 2 === 1;
+const platformLabel = { ios: 'iOS', android: 'Android', web: 'Web' } as const;
+const meta = [app.role, app.year ? String(app.year) : '', app.platforms.map((p) => platformLabel[p]).join(' · ')]
+  .filter(Boolean);
+const browser = app.media === 'browser' || app.media === 'tablet';
+const shots = app.screenshots.slice(0, browser ? 1 : 4);
+---
+<article
+  id={app.slug}
+  class:list={[
+    'grid items-center gap-6 md:gap-12',
+    flip ? 'md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]' : 'md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]',
+  ]}
+  aria-labelledby={`${app.slug}-title`}
+>
+  <div class:list={['flex flex-col gap-4', flip && 'md:order-2']}>
+    <p class="eyebrow">
+      {meta.map((m, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true"> / </span>}
+          <Text text={m} />
+        </>
+      ))}
+    </p>
+    <h3 id={`${app.slug}-title`} class="text-3xl sm:text-4xl font-extrabold">
+      <Text text={app.name} />
+    </h3>
+    <p class="text-lg font-semibold text-ink"><Text text={app.tagline} /></p>
+    {app.description && <p class="text-muted"><Text text={app.description} /></p>}
+    {app.builtWith && app.builtWith.length > 0 && (
+      <p class="text-sm text-muted">
+        <span class="font-semibold text-ink">Built with</span> {app.builtWith.join(', ')}
+      </p>
+    )}
+    {app.stack.length > 0 && (
+      <ul class="flex flex-wrap gap-2" aria-label="Stack">
+        {app.stack.map((s) => (
+          <li class="chip"><Text text={s} /></li>
+        ))}
+      </ul>
+    )}
+    <StoreBadges name={app.name} appStore={app.appStore} googlePlay={app.googlePlay} github={app.github} />
+    {app.url && (
+      <p>
+        <a href={app.url} class="btn" rel="noopener">Open {app.name}</a>
+      </p>
+    )}
+    {app.demoVideo && (
+      <p>
+        <a href={app.demoVideo} class="underline underline-offset-4 font-semibold" rel="noopener">Watch the demo</a>
+      </p>
+    )}
+  </div>
+
+  {browser && shots[0] && (
+    <div class:list={[flip && 'md:order-1']}>
+      <BrowserFrame src={shots[0].src} alt={shots[0].alt} variant={app.media === 'tablet' ? 'tablet' : 'browser'} />
+    </div>
+  )}
+  {!browser && shots.length > 0 && (
+    <div
+      class:list={['shot-strip', flip && 'md:order-1']}
+      role="region"
+      aria-label={`${app.name} screenshots`}
+      tabindex="0"
+    >
+      {shots.map((s) => (
+        <PhoneFrame src={s.src} alt={s.alt} />
+      ))}
+    </div>
+  )}
+</article>
