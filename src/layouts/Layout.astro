@@ -20,6 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 const path = Astro.url.pathname;
 const nav = [
+  { href: '/#ai', label: 'AI' },
   { href: '/#apps', label: 'Apps' },
   { href: '/cv/', label: 'CV' },
   { href: '/#contact', label: 'Contact' },
@@ -53,7 +54,8 @@ const nav = [
     <header class="no-print sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
       <div class="wrap flex h-16 items-center justify-between gap-3">
         <a href="/" class="font-extrabold tracking-tight text-[1.05rem] whitespace-nowrap min-h-11 inline-flex items-center">
-          {site.name}
+          <span class="max-[400px]:hidden">{site.name}</span>
+          <span class="hidden max-[400px]:inline">{site.name.split(' ')[0]}</span>
         </a>
         <nav aria-label="Main">
           <ul class="flex items-center gap-0.5 sm:gap-2 text-[0.95rem] font-semibold">

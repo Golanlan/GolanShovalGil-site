@@ -29,7 +29,7 @@ export interface Cv {
 
 export const cv: Cv = {
   summary:
-    'iOS developer with strong problem-solving skills and proven experience creating and designing native iOS applications in a test-driven environment. Takes ownership of the code and systems I am in charge of, communicates well, and has a history of helping and inspiring others. Eager to keep learning and stay one step ahead of the market.',
+    'iOS developer with strong problem-solving skills and proven experience creating and designing native iOS applications in a test-driven environment. Takes ownership of the code and systems I am in charge of, communicates well, and has a history of helping and inspiring others. Eager to keep learning and stay one step ahead of the market; today that means building with AI every day, from Claude Code workflows at work to local LLM services at home.',
   experience: [
     {
       company: 'Genesys',
@@ -41,6 +41,7 @@ export const cv: Cv = {
         'Designing, developing and testing features that are secure, reliable, highly scalable and available.',
         'Owning code components, their tests and maintenance; taking part in code reviews.',
         'Troubleshooting production issues after deployment and delivering fixes.',
+        'Driving the team’s AI-assisted workflows with Claude Code: nightly CI triage, AI-SDLC compliance audits, PR review loops, and custom skills and MCP tools.',
       ],
     },
     {
@@ -90,6 +91,10 @@ export const cv: Cv = {
   skills: [
     { group: 'Languages', items: ['Swift', 'Objective-C', 'Kotlin', 'Java', 'HTML', 'CSS'] },
     { group: 'Frameworks', items: ['SwiftUI', 'RxSwift', 'Firebase', 'Facebook Analytics'] },
+    {
+      group: 'AI',
+      items: ['Claude Code (skills, MCP tools, CI and review workflows)', 'Cursor', 'Kiro', 'Local LLMs (Ollama, llama.cpp, Whisper)'],
+    },
     { group: 'Tools', items: ['Xcode', 'Android Studio', 'IntelliJ', 'Git', 'GitHub'] },
     {
       group: 'Practices',

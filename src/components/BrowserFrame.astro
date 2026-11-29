@@ -1,0 +1,51 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+}
+const { src, alt } = Astro.props;
+---
+<figure class="browser">
+  <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <Picture
+    src={src}
+    alt={alt}
+    formats={['avif', 'webp']}
+    widths={[480, 720, 1024]}
+    sizes="(min-width: 48rem) 40rem, 92vw"
+    loading="lazy"
+    decoding="async"
+    class="block w-full h-auto"
+  />
+</figure>
+
+<style>
+  .browser {
+    overflow: hidden;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-phone);
+  }
+  .browser-bar {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.55rem 0.75rem;
+    border-block-end: 1px solid var(--color-line);
+  }
+  .browser-bar span {
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-line);
+  }
+  .browser :global(picture),
+  .browser :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+</style>

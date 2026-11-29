@@ -9,10 +9,10 @@ export interface SiteLinks {
 export const site = {
   name: 'Golan Shoval Gil',
   role: 'iOS developer',
-  headline: 'I build native iOS apps that are tested, composable and built to last.',
+  headline: 'I build native iOS apps, and the AI workflows that help me build them.',
   intro:
-    'I’m an iOS engineer at Genesys, building the next generation of its mobile UI. Before that I shipped features at Belong.life and Bank Hapoalim, where I co-designed the new Account Management app. I care about clean architecture, real test coverage and owning what I ship.',
-  platforms: ['iOS', 'Swift', 'SwiftUI', 'RxSwift'],
+    'I’m an iOS engineer at Genesys, building the next generation of its mobile UI. Before that I shipped features at Belong.life and Bank Hapoalim, where I co-designed the new Account Management app. I care about clean architecture, real test coverage and owning what I ship. Lately I build with AI every day: Claude Code at work, and local LLMs on my own home server.',
+  platforms: ['iOS', 'Swift', 'SwiftUI', 'Claude Code', 'Local LLMs'],
   email: 'golan89@gmail.com',
   links: {
     github: 'https://github.com/Golanlan',
@@ -29,6 +29,7 @@ export const about = {
   skills: [
     { group: 'Languages', items: ['Swift', 'Objective-C', 'Kotlin', 'Java'] },
     { group: 'Frameworks', items: ['SwiftUI', 'Auto Layout', 'RxSwift', 'Firebase'] },
+    { group: 'AI', items: ['Claude Code', 'Cursor', 'Kiro', 'MCP', 'Ollama'] },
     { group: 'Practices', items: ['MVVM, MVP', 'Unit & component testing', 'Agile', 'Code review'] },
   ] as { group: string; items: string[] }[],
 };

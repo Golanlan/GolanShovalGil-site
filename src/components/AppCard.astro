@@ -1,6 +1,7 @@
 ---
 import type { App } from '../data/apps';
 import PhoneFrame from './PhoneFrame.astro';
+import BrowserFrame from './BrowserFrame.astro';
 import StoreBadges from './StoreBadges.astro';
 import Text from './Text.astro';
 
@@ -13,7 +14,8 @@ const flip = index % 2 === 1;
 const platformLabel = { ios: 'iOS', android: 'Android', web: 'Web' } as const;
 const meta = [app.role, app.year ? String(app.year) : '', app.platforms.map((p) => platformLabel[p]).join(' · ')]
   .filter(Boolean);
-const shots = app.screenshots.slice(0, 4);
+const browser = app.media === 'browser';
+const shots = app.screenshots.slice(0, browser ? 1 : 4);
 ---
 <article
   id={app.slug}
@@ -37,6 +39,11 @@ const shots = app.screenshots.slice(0, 4);
     </h3>
     <p class="text-lg font-semibold text-ink"><Text text={app.tagline} /></p>
     {app.description && <p class="text-muted"><Text text={app.description} /></p>}
+    {app.builtWith && app.builtWith.length > 0 && (
+      <p class="text-sm text-muted">
+        <span class="font-semibold text-ink">Built with</span> {app.builtWith.join(', ')}
+      </p>
+    )}
     {app.stack.length > 0 && (
       <ul class="flex flex-wrap gap-2" aria-label="Stack">
         {app.stack.map((s) => (
@@ -45,6 +52,11 @@ const shots = app.screenshots.slice(0, 4);
       </ul>
     )}
     <StoreBadges name={app.name} appStore={app.appStore} googlePlay={app.googlePlay} github={app.github} />
+    {app.url && (
+      <p>
+        <a href={app.url} class="btn" rel="noopener">Open {app.name}</a>
+      </p>
+    )}
     {app.demoVideo && (
       <p>
         <a href={app.demoVideo} class="underline underline-offset-4 font-semibold" rel="noopener">Watch the demo</a>
@@ -52,7 +64,12 @@ const shots = app.screenshots.slice(0, 4);
     )}
   </div>
 
-  {shots.length > 0 && (
+  {browser && shots[0] && (
+    <div class:list={[flip && 'md:order-1']}>
+      <BrowserFrame src={shots[0].src} alt={shots[0].alt} />
+    </div>
+  )}
+  {!browser && shots.length > 0 && (
     <div
       class:list={['shot-strip', flip && 'md:order-1']}
       role="region"
