@@ -28,7 +28,13 @@ try {
         // Trigger lazy images before the full-page shot.
         await page.evaluate(async () => {
           for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager';
+          for (let y = 0; y < document.body.scrollHeight; y += 600) {
+            window.scrollTo(0, y);
+            await new Promise((r) => setTimeout(r, 30));
+          }
+          window.scrollTo(0, 0);
           await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r)))));
+          await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
         });
         const overflow = await page.evaluate(() => {
           const docW = document.documentElement.clientWidth;

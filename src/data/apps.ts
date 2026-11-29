@@ -5,9 +5,7 @@ import sous2 from '../assets/apps/sous/2.png';
 import sous3 from '../assets/apps/sous/3.png';
 import havenwoodGlade from '../assets/apps/havenwood/glade.jpg';
 import havenwoodSunset from '../assets/apps/havenwood/sunset.jpg';
-import plopi1 from '../assets/apps/plopi/1.png';
-import plopi2 from '../assets/apps/plopi/2.png';
-import plopi3 from '../assets/apps/plopi/3.png';
+import plopiHome from '../assets/apps/plopi/home.png';
 
 export type Platform = 'ios' | 'android' | 'web';
 
@@ -20,8 +18,8 @@ export interface App {
   builtWith?: string[]; // AI tools used to build it, e.g. ["Claude Code"]
   year?: number;
   platforms: Platform[];
-  /** How screenshots are framed: phone (portrait, default) or browser (landscape). */
-  media?: 'phone' | 'browser';
+  /** How screenshots are framed: phone (portrait, default), browser or tablet (landscape, first screenshot only). */
+  media?: 'phone' | 'browser' | 'tablet';
   appStore?: string;
   googlePlay?: string;
   github?: string;
@@ -73,10 +71,12 @@ export const apps: App[] = [
     stack: ['JavaScript', 'GSAP', 'Web Audio', 'Service Worker', 'Cloudflare Workers', 'D1'],
     builtWith: ['Claude Code'],
     platforms: ['web'],
+    media: 'tablet',
     screenshots: [
-      { src: plopi1, alt: '[TODO] Plopi, screenshot 1' },
-      { src: plopi2, alt: '[TODO] Plopi, screenshot 2' },
-      { src: plopi3, alt: '[TODO] Plopi, screenshot 3' },
+      {
+        src: plopiHome,
+        alt: 'Plopi on an iPad in landscape: a big red monster with a crown in a cosy room, a row of small collected creatures, and a tray of golden reward buttons in Hebrew',
+      },
     ],
     description:
       'A single-file game that works offline from the home screen, with a parent mode and family sync across phones through a small Cloudflare Worker and D1 database. Every spoken line is recorded ahead of time by the Hebrew text-to-speech service I run on my home server.',

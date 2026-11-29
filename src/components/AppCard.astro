@@ -14,7 +14,7 @@ const flip = index % 2 === 1;
 const platformLabel = { ios: 'iOS', android: 'Android', web: 'Web' } as const;
 const meta = [app.role, app.year ? String(app.year) : '', app.platforms.map((p) => platformLabel[p]).join(' · ')]
   .filter(Boolean);
-const browser = app.media === 'browser';
+const browser = app.media === 'browser' || app.media === 'tablet';
 const shots = app.screenshots.slice(0, browser ? 1 : 4);
 ---
 <article
@@ -66,7 +66,7 @@ const shots = app.screenshots.slice(0, browser ? 1 : 4);
 
   {browser && shots[0] && (
     <div class:list={[flip && 'md:order-1']}>
-      <BrowserFrame src={shots[0].src} alt={shots[0].alt} />
+      <BrowserFrame src={shots[0].src} alt={shots[0].alt} variant={app.media === 'tablet' ? 'tablet' : 'browser'} />
     </div>
   )}
   {!browser && shots.length > 0 && (
