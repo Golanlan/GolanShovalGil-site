@@ -48,7 +48,7 @@ Full-page screenshots of every page at 360/375/768/1280 px land in `screenshots/
 
 ## Deploy
 
-Cloudflare Pages, Git integration:
+Cloudflare Pages project `golanshovalgil-site` (https://golanshovalgil-site.pages.dev), Git integration:
 
 - Framework preset **Astro**, build command `npm run build`, output `dist`.
 - Environment variables: `NODE_VERSION=22`; later `SITE_URL=https://<your-domain>`.
