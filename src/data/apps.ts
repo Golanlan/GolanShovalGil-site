@@ -41,12 +41,12 @@ export const apps: App[] = [
     builtWith: ['Cursor', 'Kiro'],
     platforms: ['ios'],
     screenshots: [
-      { src: sous1, alt: '[TODO] Sous, screenshot 1' },
-      { src: sous2, alt: '[TODO] Sous, screenshot 2' },
-      { src: sous3, alt: '[TODO] Sous, screenshot 3' },
+      { src: sous1, alt: 'Sous home screen: a Favorites row and a grid of recipe cards with food photos, under a search bar' },
+      { src: sous2, alt: 'Sous recipe page for Classic Roasted Chicken: hero photo, prep, cook and total time, servings, and ingredients with an Add to Shopping List button' },
+      { src: sous3, alt: 'Sous cooking mode on step 8 of 10, with the roasting time highlighted in the text and a running 75-minute timer' },
     ],
     description:
-      'Imports recipes from websites, shared text and photos (OCR) into a structured model: ingredient sections, steps linked to the ingredients they use, timings and nutrition. A guided cooking mode, search and filters, and a share extension. Recipe parsing is backed by my own scraping service with an LLM fallback for sites that resist structured parsing.',
+      'Imports recipes from any website (including straight from the Safari share sheet) or from a photo via OCR, into a structured model: ingredient sections, steps linked to the ingredients they use, timings and nutrition. A guided cooking mode with timers, search and filters, cloud sync across devices, and a Community tab for publishing and discovering recipes. Parsing is backed by my own scraping service with an LLM fallback for sites that resist structured parsing.',
   },
   {
     slug: 'havenwood',

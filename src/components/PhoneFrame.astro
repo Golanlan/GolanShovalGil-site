@@ -15,7 +15,7 @@ const { src, alt, eager = false } = Astro.props;
       src={src}
       alt={alt}
       formats={['avif', 'webp']}
-      widths={[240, 360, 480]}
+      widths={[240, 360, 480, 720]}
       sizes="(min-width: 48rem) 15rem, 62vw"
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
