@@ -8,15 +8,15 @@ export interface SiteLinks {
 
 export const site = {
   name: 'Golan Shoval Gil',
-  role: 'Mobile developer',
-  headline: '[TODO one-line headline, e.g. “I build fast, polished mobile apps.”]',
+  role: 'iOS developer',
+  headline: 'I build native iOS apps that are tested, composable and built to last.',
   intro:
-    '[TODO 2–3 sentence intro: what you build, for whom, and what you care about.]',
-  platforms: ['[TODO platforms, e.g. iOS / Android]'],
-  email: '', // [TODO email] Empty hides the email link.
+    'I’m an iOS engineer at Genesys, building the next generation of its mobile UI. Before that I shipped features at Belong.life and Bank Hapoalim, where I co-designed the new Account Management app. I care about clean architecture, real test coverage and owning what I ship.',
+  platforms: ['iOS', 'Swift', 'SwiftUI', 'RxSwift'],
+  email: 'golan89@gmail.com',
   links: {
-    github: '', // [TODO https://github.com/…]
-    linkedin: '', // [TODO https://www.linkedin.com/in/…]
+    github: 'https://github.com/Golanlan',
+    linkedin: 'https://www.linkedin.com/in/golan-gil',
   } satisfies SiteLinks,
   cvPdf: '/golan-shoval-gil-cv.pdf',
   lang: 'en',
@@ -25,10 +25,10 @@ export const site = {
 
 export const about = {
   paragraph:
-    '[TODO short about paragraph: background, how you work, what you are looking for.]',
+    'I came to software from psychology and claims management, and it shows in how I work: close to product and UX, focused on what users actually need, and happy to own a component end to end, from design through tests to production support. [TODO what you are looking for: roles, freelance work]',
   skills: [
-    { group: 'Languages', items: ['[TODO]'] },
-    { group: 'Frameworks', items: ['[TODO]'] },
-    { group: 'Tooling', items: ['[TODO]'] },
+    { group: 'Languages', items: ['Swift', 'Objective-C', 'Kotlin', 'Java'] },
+    { group: 'Frameworks', items: ['SwiftUI', 'Auto Layout', 'RxSwift', 'Firebase'] },
+    { group: 'Practices', items: ['MVVM, MVP', 'Unit & component testing', 'Agile', 'Code review'] },
   ] as { group: string; items: string[] }[],
 };
