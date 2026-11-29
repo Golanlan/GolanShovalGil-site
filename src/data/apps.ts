@@ -4,7 +4,6 @@ import sous1 from '../assets/apps/sous/1.png';
 import sous2 from '../assets/apps/sous/2.png';
 import sous3 from '../assets/apps/sous/3.png';
 import havenwoodGlade from '../assets/apps/havenwood/glade.jpg';
-import havenwoodSunset from '../assets/apps/havenwood/sunset.jpg';
 import plopiHome from '../assets/apps/plopi/home.png';
 
 export type Platform = 'ios' | 'android' | 'web';
@@ -60,11 +59,13 @@ export const apps: App[] = [
     media: 'browser',
     featured: true,
     screenshots: [
-      { src: havenwoodGlade, alt: 'Havenwood: the player in a red gnome hat on a flowery forest path under storybook trees' },
-      { src: havenwoodSunset, alt: 'Havenwood: a sunset glade with purple and green trees, fireflies and floating bubbles' },
+      {
+        src: havenwoodGlade,
+        alt: 'Havenwood at golden hour: the player on a forest path with two creature friends, Drabit and Pomicorn, hearts, fireflies and storybook trees',
+      },
     ],
     description:
-      'Built almost entirely with Claude Code as a no-build Three.js game: instanced grass, shader-driven creature motion, seeded procedural forests, save migrations and touch controls. Playtesters press N in game to send a note with a screenshot; a Cloudflare Worker turns it into a GitHub issue, or a comment on the PR whose preview they are playing. 3D models uploaded by the artist are checked automatically in CI.',
+      'My wife designs the creatures and plants in 3D; I bring them to life in the browser, on Mac, iPhone and iPad. Built almost entirely with Claude Code as a no-build Three.js game: instanced grass, shader-driven creature motion and seeded procedural forests. Playtesters press N in game to send a note with a screenshot; a Cloudflare Worker turns it into a GitHub issue, or a comment on the PR whose preview they are playing. 3D models the artist uploads are checked automatically in CI.',
   },
   {
     slug: 'plopi',
