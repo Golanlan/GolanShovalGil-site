@@ -46,7 +46,7 @@ export const apps: App[] = [
       { src: sous3, alt: 'Sous cooking mode on step 8 of 10, with the roasting time highlighted in the text and a running 75-minute timer' },
     ],
     description:
-      'Imports recipes from any website (including straight from the Safari share sheet) or from a photo via OCR, into a structured model: ingredient sections, steps linked to the ingredients they use, timings and nutrition. A guided cooking mode with timers, search and filters, cloud sync across devices, and a Community tab for publishing and discovering recipes. Parsing is backed by my own scraping service with an LLM fallback for sites that resist structured parsing.',
+      'Imports recipes from any website (including straight from the Safari share sheet) or from a photo via OCR, into a structured model: ingredient sections, steps linked to the ingredients they use, timings and nutrition. A **guided cooking mode** with timers, search and filters, **cloud sync** across devices, and a Community tab for publishing and discovering recipes. Parsing is backed by **my own scraping service** with an LLM fallback for sites that resist structured parsing.',
   },
   {
     slug: 'havenwood',
@@ -65,7 +65,7 @@ export const apps: App[] = [
       },
     ],
     description:
-      'My wife designs the creatures and plants in 3D; I bring them to life in the browser, on Mac, iPhone and iPad. Built almost entirely with Claude Code as a no-build Three.js game: instanced grass, shader-driven creature motion and seeded procedural forests. Playtesters press N in game to send a note with a screenshot; a Cloudflare Worker turns it into a GitHub issue, or a comment on the PR whose preview they are playing. 3D models the artist uploads are checked automatically in CI.',
+      'My wife designs the creatures and plants in 3D; I bring them to life in the browser, on Mac, iPhone and iPad. **Built almost entirely with Claude Code** as a **no-build Three.js game**: instanced grass, shader-driven creature motion and seeded procedural forests. Playtesters press N in game to send a note with a screenshot; **a Cloudflare Worker turns it into a GitHub issue**, or a comment on the PR whose preview they are playing. 3D models the artist uploads are checked automatically in CI.',
   },
   {
     slug: 'plopi',
@@ -83,6 +83,6 @@ export const apps: App[] = [
       },
     ],
     description:
-      'A single-file game that works offline from the home screen, with a parent mode and family sync across phones through a small Cloudflare Worker and D1 database. Every spoken line is recorded ahead of time by the Hebrew text-to-speech service I run on my home server.',
+      'A single-file game that **works offline** from the home screen, with a parent mode and family sync across phones through a small Cloudflare Worker and D1 database. Every spoken line is recorded ahead of time by the **Hebrew text-to-speech service I run on my home server**.',
   },
 ];

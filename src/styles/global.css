@@ -112,26 +112,58 @@
   }
   .safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
 
-  /* "Liquid glass" header, after iOS: translucent, blurred, a hairline
-     highlight on top and a soft edge below. */
+  /* "Liquid glass" header, after iOS: a floating capsule that sticks to the top
+     while the page scrolls underneath it. The page shows through, blurred and
+     brightened, so the effect is obvious as soon as text passes behind it.
+     (-webkit- prefix is needed for Safari.) */
   .glass-bar {
-    padding-top: env(safe-area-inset-top);
-    background: color-mix(in oklab, var(--color-bg) 55%, transparent);
-    -webkit-backdrop-filter: blur(24px) saturate(1.8);
-    backdrop-filter: blur(24px) saturate(1.8);
-    border-block-end: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+    padding-top: calc(env(safe-area-inset-top) + 0.5rem);
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+    pointer-events: none;
+  }
+  .glass-inner {
+    pointer-events: auto;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    border-radius: 1.25rem;
+    background: rgb(255 255 255 / 0.32);
+    -webkit-backdrop-filter: blur(18px) saturate(1.9) brightness(1.04);
+    backdrop-filter: blur(18px) saturate(1.9) brightness(1.04);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      inset 0 -1px 0 rgb(13 17 23 / 0.04),
+      0 8px 28px -10px rgb(13 17 23 / 0.28);
+  }
+  @media (min-width: 48rem) {
+    .glass-inner { padding-inline: 1.25rem; }
   }
   .glass-pill {
-      padding: 0.2rem;
-      border-radius: 999px;
-      background: color-mix(in oklab, var(--color-surface) 55%, transparent);
-      border: 1px solid color-mix(in oklab, var(--color-line) 80%, transparent);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 2px rgb(13 17 23 / 0.05);
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.35);
+    border: 1px solid rgb(255 255 255 / 0.55);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
   }
   @media (prefers-color-scheme: dark) {
-    .glass-bar { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
-    .glass-pill { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); }
+    .glass-inner {
+      background: rgb(30 36 50 / 0.38);
+      border-color: rgb(255 255 255 / 0.14);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.18),
+        0 8px 28px -10px rgb(0 0 0 / 0.7);
+    }
+    .glass-pill {
+      background: rgb(255 255 255 / 0.07);
+      border-color: rgb(255 255 255 / 0.12);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+    }
+  }
+  /* Browsers without backdrop-filter get a solid bar instead of unreadable text. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-inner { background: var(--color-surface); }
   }
 
   /* Soft accent shapes behind the hero. Pure CSS, no image download. */
@@ -285,6 +317,16 @@
     color: var(--color-muted);
   }
 
+  /* Key points in long text: heavier weight plus a soft marker stripe. */
+  .hl {
+    font-weight: 700;
+    color: var(--color-ink);
+    background: linear-gradient(transparent 58%, color-mix(in oklab, var(--color-accent) 26%, transparent) 58%);
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
   .todo {
     background: var(--color-todo-bg);
     color: var(--color-todo);
@@ -334,6 +376,7 @@
   body { line-height: 1.45; }
   body { background: #fff; }
   .no-print { display: none !important; }
+  .hl { background: none; }
   .glow::before, .glow::after, .hero-bg::before { display: none; }
   .shot-in, .frame-in { animation: none !important; }
   a { color: inherit; text-decoration: none; }

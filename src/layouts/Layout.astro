@@ -9,11 +9,13 @@ interface Props {
   description?: string;
 }
 
+// Plain text for meta tags: drop the **highlight** markers.
+const plainIntro = site.intro.replace(/\*\*/g, '');
 const {
   title = `${site.name}, ${site.role}`,
-  description = site.intro.startsWith('[TODO')
+  description = plainIntro.startsWith('[TODO')
     ? `${site.name}, ${site.role}. Apps, CV and contact.`
-    : site.intro,
+    : plainIntro,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -52,7 +54,7 @@ const nav = [
     >
 
     <header class="glass-bar no-print sticky top-0 z-40">
-      <div class="wrap flex h-16 items-center justify-between gap-3">
+      <div class="glass-inner flex h-14 items-center justify-between gap-3">
         <a href="/" class="font-extrabold tracking-tight text-[1.05rem] whitespace-nowrap min-h-11 inline-flex items-center">
           <span class="max-[400px]:hidden">{site.name}</span>
           <span class="hidden max-[400px]:inline">{site.name.split(' ')[0]}</span>
