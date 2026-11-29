@@ -116,20 +116,18 @@
      highlight on top and a soft edge below. */
   .glass-bar {
     padding-top: env(safe-area-inset-top);
-    background: color-mix(in oklab, var(--color-bg) 78%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    backdrop-filter: blur(20px) saturate(1.6);
+    background: color-mix(in oklab, var(--color-bg) 55%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    backdrop-filter: blur(24px) saturate(1.8);
     border-block-end: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
   }
-  @media (min-width: 40rem) {
-    .glass-pill {
+  .glass-pill {
       padding: 0.2rem;
       border-radius: 999px;
       background: color-mix(in oklab, var(--color-surface) 55%, transparent);
       border: 1px solid color-mix(in oklab, var(--color-line) 80%, transparent);
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 2px rgb(13 17 23 / 0.05);
-    }
   }
   @media (prefers-color-scheme: dark) {
     .glass-bar { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
@@ -211,20 +209,34 @@
     .lift:hover, .lift-card:hover, .btn:hover, .btn:active, .press:active { transform: none; }
   }
 
-  /* Screenshots ease into their frames as they scroll into view. Only where
-     scroll-driven animations exist; elsewhere they simply sit still. */
+  /* Screenshots rise into view as they scroll in. The timeline is named on the
+     frame's wrapper, so it keeps working inside the sideways phone-screenshot
+     strip (which is its own scroll box). Only where scroll-driven animations
+     exist; elsewhere they simply sit still. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
+      /* The timeline goes through a variable on purpose: the CSS minifier would
+         otherwise fold it into the animation shorthand, which browsers reject. */
+      .frame-in { view-timeline: --media block; --media-timeline: --media; }
+      .frame-in {
+        animation: frame-in linear both;
+        animation-timeline: var(--media-timeline);
+        animation-range: entry 0% entry 100%;
+      }
       .shot-in {
         animation: shot-in linear both;
-        animation-timeline: view();
+        animation-timeline: var(--media-timeline);
         animation-range: entry 0% cover 40%;
       }
     }
   }
-  @keyframes shot-in {
-    from { transform: translateY(14%) scale(1.08); opacity: 0.35; }
+  @keyframes frame-in {
+    from { transform: translateY(80px) scale(0.92); opacity: 0; }
     to { transform: none; opacity: 1; }
+  }
+  @keyframes shot-in {
+    from { transform: translateY(18%) scale(1.12); }
+    to { transform: none; }
   }
 
   .btn {
@@ -323,7 +335,7 @@
   body { background: #fff; }
   .no-print { display: none !important; }
   .glow::before, .glow::after, .hero-bg::before { display: none; }
-  .shot-in { animation: none !important; }
+  .shot-in, .frame-in { animation: none !important; }
   a { color: inherit; text-decoration: none; }
   .print-break-avoid { break-inside: avoid; }
 }
