@@ -25,7 +25,7 @@ export const site = {
 
 export const about = {
   paragraph:
-    'I came to software from psychology and claims management, and it shows in how I work: **close to product and UX**, focused on what users actually need, and happy to **own a component end to end**, from design through tests to production support. [TODO what you are looking for: roles, freelance work]',
+    'I came to software from psychology and claims management, and it shows in how I work: **close to product and UX**, focused on what users actually need, and happy to **own a component end to end**, from design through tests to production support. I’m open to **senior iOS and mobile roles**, and to selected freelance projects.',
   skills: [
     { group: 'Languages', items: ['Swift', 'Objective-C', 'Kotlin'] },
     { group: 'Frameworks', items: ['SwiftUI', 'Auto Layout', 'RxSwift', 'Firebase'] },

@@ -103,6 +103,8 @@ export const cv: Cv = {
       items: ['Object-oriented programming', 'Agile', 'End-to-end and component testing', 'UI design, Auto Layout'],
     },
   ],
-  // Not on the CV yet.
-  languages: [{ name: '[TODO language]', level: '[TODO level]' }],
+  languages: [
+    { name: 'Hebrew', level: 'Native' },
+    { name: 'English', level: 'Fluent' },
+  ],
 };
