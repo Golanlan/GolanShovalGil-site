@@ -2,17 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import AppCard from '../components/AppCard.astro';
 import Text from '../components/Text.astro';
+import EmailLink from '../components/EmailLink.astro';
 import { site, about } from '../data/site';
 import { apps } from '../data/apps';
 import { work } from '../data/work';
 import { aiIntro, aiTools, aiBlocks, sideProjects } from '../data/ai';
 
 const { github, linkedin } = site.links;
-// The address is put together in the browser, reversed in the HTML, so simple
-// scrapers don't find it. Without JavaScript the link just says "Email me".
-const [user, domain] = site.email ? site.email.split('@') : [];
-const rev = (t: string) => [...t].reverse().join('');
-const emailParts = user && domain ? { user: rev(user), domain: rev(domain) } : null;
 ---
 <Layout>
   <!-- Hero -->
@@ -158,13 +154,8 @@ const emailParts = user && domain ? { user: rev(user), domain: rev(domain) } : n
       <p class="eyebrow !text-current opacity-75">Contact</p>
       <h2 id="contact-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Let’s build something.</h2>
       <p class="mt-8 text-2xl sm:text-5xl font-extrabold break-words">
-        {emailParts ? (
-          <a
-            href="#contact"
-            class="js-email underline decoration-2 underline-offset-[0.2em] hover:decoration-[var(--color-accent)]"
-            data-u={emailParts.user}
-            data-d={emailParts.domain}
-          >Email me</a>
+        {site.email ? (
+          <EmailLink class="underline decoration-2 underline-offset-[0.2em] hover:decoration-[var(--color-accent)]" />
         ) : (
           <span class="todo">[TODO email]</span>
         )}
@@ -180,12 +171,4 @@ const emailParts = user && domain ? { user: rev(user), domain: rev(domain) } : n
       </ul>
     </div>
   </section>
-  <script>
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('a.js-email')) {
-      const rev = (t: string) => [...t].reverse().join('');
-      const addr = `${rev(a.dataset.u ?? '')}@${rev(a.dataset.d ?? '')}`;
-      a.href = `mailto:${addr}`;
-      a.textContent = addr;
-    }
-  </script>
 </Layout>
