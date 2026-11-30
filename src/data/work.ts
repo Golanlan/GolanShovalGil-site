@@ -25,7 +25,9 @@ export const work: WorkItem[] = [
     summary:
       'I build the **Genesys Mobile Messenger SDK** for iOS and Android, the chat SDK that Genesys customers put inside their own apps.',
     points: [
-      '**Quality Champion** for the team since October 2026: I own the nightly iOS and Android end-to-end test signal and triage every failure.',
+      '**Quality Champion** for the team since October 2026: I own the nightly iOS and Android end-to-end test signal and triage it every working day.',
+      '**94 pull requests merged** in the past year, across iOS and Android.',
+      'Owned a chat feature from design to release: **62 tickets across iOS and Android**, shipped in one release on both platforms.',
       '**Technical owner and sole developer, on both iOS and Android,** of a feature that is also the team’s pilot for an AI-assisted SDLC.',
       'I lead the team’s **AI-assisted workflows with Claude Code**, with a person approving everything that goes out.',
     ],
