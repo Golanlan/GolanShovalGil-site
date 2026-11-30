@@ -1,6 +1,7 @@
 // Products shipped at employers: shown in "Shipped at work" on the home page.
-// Facts only, taken from the CV. Link to the public store listing, no screenshots
-// of employer software. Belong.life is not listed: its app and site are no longer online.
+// Facts only, confirmed by Golan. No screenshots of employer software, no internal
+// names, ticket keys, internal tools or process details. Belong.life has no link:
+// its app and site are no longer online.
 
 export interface WorkItem {
   company: string;
@@ -10,9 +11,33 @@ export interface WorkItem {
   summary: string;
   points: string[];
   appStore?: string;
+  /** Wide card across both columns (the current job). */
+  wide?: boolean;
 }
 
 export const work: WorkItem[] = [
+  {
+    company: 'Genesys',
+    years: '2022 to now',
+    role: 'Mobile engineer, iOS and Android',
+    name: 'Mobile Messenger SDK',
+    wide: true,
+    summary:
+      'I build the **Genesys Mobile Messenger SDK** for iOS and Android, the chat SDK that Genesys customers put inside their own apps.',
+    points: [
+      '**Quality Champion** for the team since October 2026: I own the nightly iOS and Android end-to-end test signal and triage every failure.',
+      '**Technical owner and sole developer, on both iOS and Android,** of a feature that is also the team’s pilot for an AI-assisted SDLC.',
+      'I lead the team’s **AI-assisted workflows with Claude Code**, with a person approving everything that goes out.',
+    ],
+  },
+  {
+    company: 'Belong.life',
+    years: '2020 to 2022',
+    role: 'iOS developer',
+    name: 'Unit tests from scratch',
+    summary: 'The app had no unit tests when I joined. **I introduced unit testing** and built features on an MVVM architecture.',
+    points: ['Co-designed key features from concept to code, delivered on schedule.', 'Maintained and improved legacy code.'],
+  },
   {
     company: 'Bank Hapoalim',
     years: '2018 to 2020',
