@@ -9,17 +9,17 @@ interface Props {
 }
 const { src, alt, eager = false } = Astro.props;
 ---
-<figure class="phone">
+<figure class="phone lift">
   <div class="phone-screen">
     <Picture
       src={src}
       alt={alt}
       formats={['avif', 'webp']}
-      widths={[240, 360, 480]}
+      widths={[240, 360, 480, 720]}
       sizes="(min-width: 48rem) 15rem, 62vw"
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
-      class="block h-full w-full object-cover object-top"
+      class="shot-in block h-full w-full object-cover object-top"
     />
   </div>
 </figure>

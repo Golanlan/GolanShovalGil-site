@@ -41,7 +41,7 @@ export const cv: Cv = {
         'Designing, developing and testing features that are secure, reliable, highly scalable and available.',
         'Owning code components, their tests and maintenance; taking part in code reviews.',
         'Troubleshooting production issues after deployment and delivering fixes.',
-        'Driving the team’s AI-assisted workflows with Claude Code: nightly CI triage, AI-SDLC compliance audits, PR review loops, and custom skills and MCP tools.',
+        'Driving the team’s **AI-assisted workflows with Claude Code**: nightly CI triage, AI-SDLC compliance audits, PR review loops, and custom skills and MCP tools.',
       ],
     },
     {
@@ -52,7 +52,7 @@ export const cv: Cv = {
       bullets: [
         'Developed new features on an MVVM architecture.',
         'Maintained and improved legacy code.',
-        'Introduced unit testing from scratch.',
+        '**Introduced unit testing from scratch.**',
         'Co-designed key features from concept to code, delivered on schedule.',
       ],
     },
@@ -62,7 +62,7 @@ export const cv: Cv = {
       start: '2018',
       end: '2020',
       bullets: [
-        'Co-created and designed the new Account Management app using the MVP architecture.',
+        '**Co-created and designed the new Account Management app** using the MVP architecture.',
         'Regular maintenance and ongoing development of new features.',
         'Responsible for all analytics features (Firebase, Facebook Analytics).',
         'Helped build a test-driven environment.',

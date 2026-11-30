@@ -1,10 +1,21 @@
 ---
-// Renders text and highlights any "[TODO …]" placeholder so gaps are obvious
-// on the live page instead of silently looking finished.
+// Renders text with two bits of light markup:
+//   [TODO …]   a visible placeholder, so gaps are obvious on the live page
+//   **words**  a highlight, so the key points survive a skim
 interface Props {
   text: string;
 }
 const { text } = Astro.props;
-const parts = text.split(/(\[TODO[^\]]*\])/g).filter(Boolean);
+const parts = text.split(/(\[TODO[^\]]*\]|\*\*[^*]+\*\*)/g).filter(Boolean);
 ---
-{parts.map((p) => (p.startsWith('[TODO') ? <span class="todo">{p}</span> : p))}
+{
+  parts.map((p) =>
+    p.startsWith('[TODO') ? (
+      <span class="todo">{p}</span>
+    ) : p.startsWith('**') ? (
+      <strong class="hl">{p.slice(2, -2)}</strong>
+    ) : (
+      p
+    ),
+  )
+}

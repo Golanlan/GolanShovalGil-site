@@ -4,13 +4,14 @@ import AppCard from '../components/AppCard.astro';
 import Text from '../components/Text.astro';
 import { site, about } from '../data/site';
 import { apps } from '../data/apps';
+import { work } from '../data/work';
 import { aiIntro, aiTools, aiBlocks, sideProjects } from '../data/ai';
 
 const { github, linkedin } = site.links;
 ---
 <Layout>
   <!-- Hero -->
-  <section class="wrap pt-14 pb-16 sm:pt-24 sm:pb-24" aria-labelledby="hero-title">
+  <section class="hero-bg" aria-labelledby="hero-title"><div class="wrap pt-14 pb-16 sm:pt-24 sm:pb-24">
     <p class="eyebrow mb-5">{site.name} · {site.role}</p>
     <h1 id="hero-title" class="max-w-[22ch] text-[2.4rem] leading-[1.08] sm:text-6xl font-extrabold">
       <Text text={site.headline} />
@@ -29,7 +30,7 @@ const { github, linkedin } = site.links;
       {github && <a href={github} class="btn" rel="noopener me">GitHub</a>}
       {linkedin && <a href={linkedin} class="btn" rel="noopener me">LinkedIn</a>}
     </div>
-  </section>
+  </div></section>
 
   <!-- AI -->
   <section id="ai" class="border-t border-line" aria-labelledby="ai-title">
@@ -43,7 +44,7 @@ const { github, linkedin } = site.links;
 
       <div class="mt-12 grid gap-6 md:grid-cols-2">
         {aiBlocks.map((b) => (
-          <article class="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <article class="lift-card rounded-3xl border border-line bg-surface p-6 sm:p-8">
             <h3 class="text-xl sm:text-2xl font-extrabold"><Text text={b.title} /></h3>
             <p class="mt-2 text-muted"><Text text={b.lead} /></p>
             <ul class="mt-5 flex flex-col gap-3">
@@ -63,7 +64,7 @@ const { github, linkedin } = site.links;
           <h3 class="mt-14 text-xl font-extrabold">AI side projects</h3>
           <ul class="mt-5 grid gap-4 md:grid-cols-3">
             {sideProjects.map((p) => (
-              <li class="flex flex-col gap-3 rounded-2xl border border-line p-5">
+              <li class="lift-card flex flex-col gap-3 rounded-2xl border border-line bg-surface/60 p-5">
                 <p class="font-bold">
                   {p.url ? <a href={p.url} class="underline underline-offset-4" rel="noopener">{p.name}</a> : p.name}
                 </p>
@@ -89,6 +90,38 @@ const { github, linkedin } = site.links;
       </div>
     </div>
   </section>
+
+  <!-- Shipped at work -->
+  {work.length > 0 && (
+    <section id="work" class="border-t border-line" aria-labelledby="work-title">
+      <div class="wrap py-16 sm:py-24">
+        <p class="eyebrow">Professional work</p>
+        <h2 id="work-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Shipped at work</h2>
+        <div class:list={['mt-10 grid gap-6', work.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl']}>
+          {work.map((w) => (
+            <article class="lift-card flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 sm:p-8">
+              <p class="eyebrow">{w.company} / {w.years} / {w.role}</p>
+              <h3 class="text-2xl font-extrabold">{w.name}</h3>
+              <p class="text-lg text-muted"><Text text={w.summary} /></p>
+              <ul class="flex flex-col gap-3">
+                {w.points.map((pt) => (
+                  <li class="flex gap-3">
+                    <span aria-hidden="true" class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>
+                    <span><Text text={pt} /></span>
+                  </li>
+                ))}
+              </ul>
+              {w.appStore && (
+                <p class="mt-auto pt-2">
+                  <a href={w.appStore} class="btn" rel="noopener">View on the App Store</a>
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- About / skills -->
   <section id="about" class="border-t border-line" aria-labelledby="about-title">

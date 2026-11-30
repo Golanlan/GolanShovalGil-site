@@ -20,7 +20,7 @@ const shots = app.screenshots.slice(0, browser ? 1 : 4);
 <article
   id={app.slug}
   class:list={[
-    'grid items-center gap-6 md:gap-12',
+    'app-card grid items-center gap-6 md:gap-12',
     flip ? 'md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]' : 'md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]',
   ]}
   aria-labelledby={`${app.slug}-title`}
@@ -65,13 +65,13 @@ const shots = app.screenshots.slice(0, browser ? 1 : 4);
   </div>
 
   {browser && shots[0] && (
-    <div class:list={[flip && 'md:order-1']}>
+    <div class:list={['frame-in', flip && 'md:order-1', app.featured && 'glow']}>
       <BrowserFrame src={shots[0].src} alt={shots[0].alt} variant={app.media === 'tablet' ? 'tablet' : 'browser'} />
     </div>
   )}
   {!browser && shots.length > 0 && (
     <div
-      class:list={['shot-strip', flip && 'md:order-1']}
+      class:list={['shot-strip frame-in', flip && 'md:order-1', app.featured && 'glow']}
       role="region"
       aria-label={`${app.name} screenshots`}
       tabindex="0"
