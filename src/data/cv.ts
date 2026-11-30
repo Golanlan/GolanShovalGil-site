@@ -38,7 +38,9 @@ export const cv: Cv = {
       bullets: [
         'Building the Genesys Mobile Messenger SDK for iOS and Android, the chat SDK that Genesys customers put inside their own apps.',
         '**Quality Champion** since October 2026: own the nightly iOS and Android end-to-end test signal and triage every failure.',
-        '**Technical owner and sole iOS and Android developer** of a feature that is also the team’s pilot for an AI-assisted SDLC.',
+        'Owned a chat feature from design to release and built its iOS side: 62 tickets across iOS and Android, shipped in one release.',
+        'Now **technical owner and sole iOS and Android developer** for the team’s AI-assisted SDLC pilot.',
+        '94 pull requests merged in the past year.',
         'Working with product and UX teams to field requests and build generic solutions that benefit all customers and stakeholders.',
         'Designing, developing and testing features that are secure, reliable, highly scalable and available.',
         'Owning code components, their tests and maintenance; taking part in code reviews.',

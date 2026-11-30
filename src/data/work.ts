@@ -27,8 +27,8 @@ export const work: WorkItem[] = [
     points: [
       '**Quality Champion** for the team since October 2026: I own the nightly iOS and Android end-to-end test signal and triage it every working day.',
       '**94 pull requests merged** in the past year, across iOS and Android.',
-      'Owned a chat feature from design to release: **62 tickets across iOS and Android**, shipped in one release on both platforms.',
-      '**Technical owner and sole developer, on both iOS and Android,** of a feature that is also the team’s pilot for an AI-assisted SDLC.',
+      'Owned a chat feature from design to release and built its iOS side: **62 tickets across iOS and Android**, shipped in one release on both platforms.',
+      'Now **technical owner and sole developer on both iOS and Android** for the team’s AI-assisted SDLC pilot.',
       'I lead the team’s **AI-assisted workflows with Claude Code**, with a person approving everything that goes out.',
     ],
   },
