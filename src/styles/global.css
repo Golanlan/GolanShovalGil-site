@@ -112,58 +112,67 @@
   }
   .safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
 
-  /* "Liquid glass" header, after iOS: a floating capsule that sticks to the top
-     while the page scrolls underneath it. The page shows through, blurred and
-     brightened, so the effect is obvious as soon as text passes behind it.
-     (-webkit- prefix is needed for Safari.) */
-  .glass-bar {
+  /* Floating header capsule. It stays put while the page scrolls and says where you
+     are: a thin accent line fills with scroll progress, the link for the section on
+     screen lights up, and the shadow deepens once you leave the top. A light blur
+     sits behind a mostly solid surface, so it reads the same in every browser. */
+  .site-header {
     padding-top: calc(env(safe-area-inset-top) + 0.5rem);
     padding-left: max(0.75rem, env(safe-area-inset-left));
     padding-right: max(0.75rem, env(safe-area-inset-right));
     pointer-events: none;
   }
-  .glass-inner {
+  .site-nav {
+    position: relative;
+    overflow: hidden;
     pointer-events: auto;
     max-width: 72rem;
     margin-inline: auto;
     padding-inline: 1rem;
     border-radius: 1.25rem;
-    background: rgb(255 255 255 / 0.32);
-    -webkit-backdrop-filter: blur(18px) saturate(1.9) brightness(1.04);
-    backdrop-filter: blur(18px) saturate(1.9) brightness(1.04);
-    border: 1px solid rgb(255 255 255 / 0.6);
+    background: color-mix(in oklab, var(--color-surface) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 22%, var(--color-line));
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.8),
-      inset 0 -1px 0 rgb(13 17 23 / 0.04),
-      0 8px 28px -10px rgb(13 17 23 / 0.28);
+      0 1px 2px rgb(13 17 23 / 0.06),
+      0 8px 24px -12px rgb(31 79 255 / 0.3);
+    transition: box-shadow 200ms;
+  }
+  :root[data-scrolled] .site-nav {
+    box-shadow:
+      0 2px 4px rgb(13 17 23 / 0.08),
+      0 16px 36px -14px rgb(31 79 255 / 0.42);
   }
   @media (min-width: 48rem) {
-    .glass-inner { padding-inline: 1.25rem; }
+    .site-nav { padding-inline: 1.25rem; }
   }
-  .glass-pill {
+  .nav-progress {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 3px;
+    background: var(--color-accent);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left center;
+  }
+  .nav-pill {
     padding: 0.2rem;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.35);
-    border: 1px solid rgb(255 255 255 / 0.55);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+  }
+  .nav-link[data-active] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
   }
   @media (prefers-color-scheme: dark) {
-    .glass-inner {
-      background: rgb(30 36 50 / 0.38);
-      border-color: rgb(255 255 255 / 0.14);
+    :root[data-scrolled] .site-nav,
+    .site-nav {
       box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.18),
-        0 8px 28px -10px rgb(0 0 0 / 0.7);
+        0 1px 2px rgb(0 0 0 / 0.4),
+        0 10px 28px -12px rgb(138 164 255 / 0.28);
     }
-    .glass-pill {
-      background: rgb(255 255 255 / 0.07);
-      border-color: rgb(255 255 255 / 0.12);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
-    }
-  }
-  /* Browsers without backdrop-filter get a solid bar instead of unreadable text. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-inner { background: var(--color-surface); }
   }
 
   /* Soft accent shapes behind the hero. Pure CSS, no image download. */
