@@ -34,8 +34,9 @@ const shots = app.screenshots.slice(0, browser ? 1 : 4);
         </>
       ))}
     </p>
-    <h3 id={`${app.slug}-title`} class="text-3xl sm:text-4xl font-extrabold">
+    <h3 id={`${app.slug}-title`} class="flex flex-wrap items-center gap-x-3 gap-y-2 text-3xl sm:text-4xl font-extrabold">
       <Text text={app.name} />
+      {app.status && <span class="status-pill">{app.status}</span>}
     </h3>
     <p class="text-lg font-semibold text-ink"><Text text={app.tagline} /></p>
     {app.description && <p class="text-muted"><Text text={app.description} /></p>}

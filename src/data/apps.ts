@@ -28,12 +28,15 @@ export interface App {
   /** Highlight this app with the animated accent border around its screenshot. */
   featured?: boolean;
   description?: string; // 2–4 sentences: problem, what I built, result
+  /** Where it stands, shown as a small label: "In development", "Private playtest"… */
+  status?: string;
 }
 
 // In display order. Empty/missing links are hidden on the page.
 export const apps: App[] = [
   {
     slug: 'sous',
+    status: 'In development',
     name: 'Sous',
     tagline: 'A recipe app for home cooks: import any recipe, then cook it step by step.',
     role: 'Solo developer',
@@ -50,6 +53,7 @@ export const apps: App[] = [
   },
   {
     slug: 'havenwood',
+    status: 'Private playtest',
     name: 'Havenwood',
     tagline: 'A cozy 3D exploration game in the browser: befriend forest animals and bring them home.',
     role: 'Solo developer, art by my wife',
@@ -69,6 +73,7 @@ export const apps: App[] = [
   },
   {
     slug: 'plopi',
+    status: 'Used at home',
     name: 'Plopi',
     tagline: 'A Hebrew reward game for iPad and iPhone, made for my son.',
     role: 'Solo developer',

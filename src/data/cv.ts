@@ -33,15 +33,19 @@ export const cv: Cv = {
   experience: [
     {
       company: 'Genesys',
-      title: 'Mobile Software Engineer, iOS',
+      title: 'Mobile Software Engineer, iOS and Android',
       start: '2022',
       bullets: [
-        'Building the new generation of user interfaces, focusing on composability and quality architecture.',
+        'Building the Genesys Mobile Messenger SDK for iOS and Android, the chat SDK that Genesys customers put inside their own apps.',
+        '**Quality Champion** since October 2026: own the nightly iOS and Android end-to-end test signal and triage every failure.',
+        'Owned a chat feature from design to release and built its iOS side: 62 tickets across iOS and Android, shipped in one release.',
+        'Now **technical owner and sole iOS and Android developer** for the team’s AI-assisted SDLC pilot.',
+        '94 pull requests merged in the past year.',
         'Working with product and UX teams to field requests and build generic solutions that benefit all customers and stakeholders.',
         'Designing, developing and testing features that are secure, reliable, highly scalable and available.',
         'Owning code components, their tests and maintenance; taking part in code reviews.',
         'Troubleshooting production issues after deployment and delivering fixes.',
-        'Driving the team’s **AI-assisted workflows with Claude Code**: nightly CI triage, AI-SDLC compliance audits, PR review loops, and custom skills and MCP tools.',
+        'Leading the team’s **AI-assisted workflows with Claude Code**: nightly test triage, PR review loops, and custom skills and MCP tools.',
       ],
     },
     {
@@ -89,7 +93,7 @@ export const cv: Cv = {
     },
   ],
   skills: [
-    { group: 'Languages', items: ['Swift', 'Objective-C', 'Kotlin', 'Java', 'HTML', 'CSS'] },
+    { group: 'Languages', items: ['Swift', 'Objective-C', 'Kotlin', 'Java', 'JavaScript'] },
     { group: 'Frameworks', items: ['SwiftUI', 'RxSwift', 'Firebase', 'Facebook Analytics'] },
     {
       group: 'AI',
@@ -101,6 +105,8 @@ export const cv: Cv = {
       items: ['Object-oriented programming', 'Agile', 'End-to-end and component testing', 'UI design, Auto Layout'],
     },
   ],
-  // Not on the CV yet.
-  languages: [{ name: '[TODO language]', level: '[TODO level]' }],
+  languages: [
+    { name: 'Hebrew', level: 'Native' },
+    { name: 'English', level: 'Fluent' },
+  ],
 };

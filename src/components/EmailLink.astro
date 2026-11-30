@@ -1,0 +1,24 @@
+---
+// The email address, put together in the browser so it is not in the HTML.
+// Name and domain are stored reversed in data attributes; simple scrapers find
+// nothing, people see the normal address. Without JavaScript it says "Email me".
+import { site } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+const [user, domain] = site.email ? site.email.split('@') : [];
+const rev = (t: string) => [...t].reverse().join('');
+---
+{user && domain && (
+  <a href="#contact" class:list={['js-email', cls]} data-u={rev(user)} data-d={rev(domain)}>Email me</a>
+)}
+<script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a.js-email')) {
+    const rev = (t: string) => [...t].reverse().join('');
+    const addr = `${rev(a.dataset.u ?? '')}@${rev(a.dataset.d ?? '')}`;
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+  }
+</script>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import AppCard from '../components/AppCard.astro';
 import Text from '../components/Text.astro';
+import EmailLink from '../components/EmailLink.astro';
 import { site, about } from '../data/site';
 import { apps } from '../data/apps';
 import { work } from '../data/work';
@@ -25,12 +26,55 @@ const { github, linkedin } = site.links;
       </ul>
     )}
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#apps" class="btn btn-primary">See my work</a>
+      <a href="#work" class="btn btn-primary">See my work</a>
       <a href={site.cvPdf} class="btn" download>Download CV</a>
       {github && <a href={github} class="btn" rel="noopener me">GitHub</a>}
       {linkedin && <a href={linkedin} class="btn" rel="noopener me">LinkedIn</a>}
     </div>
   </div></section>
+
+  <!-- Shipped at work -->
+  {work.length > 0 && (
+    <section id="work" class="border-t border-line" aria-labelledby="work-title">
+      <div class="wrap py-16 sm:py-24">
+        <p class="eyebrow">Professional work</p>
+        <h2 id="work-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Shipped at work</h2>
+        <div class:list={['mt-10 grid gap-6', work.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl']}>
+          {work.map((w) => (
+            <article class:list={['lift-card flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 sm:p-8', w.wide && 'md:col-span-2']}>
+              <p class="eyebrow">{w.company} / {w.years} / {w.role}</p>
+              <h3 class="text-2xl font-extrabold">{w.name}</h3>
+              <p class="text-lg text-muted"><Text text={w.summary} /></p>
+              <ul class="flex flex-col gap-3">
+                {w.points.map((pt) => (
+                  <li class="flex gap-3">
+                    <span aria-hidden="true" class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>
+                    <span><Text text={pt} /></span>
+                  </li>
+                ))}
+              </ul>
+              {w.appStore && (
+                <p class="mt-auto pt-2">
+                  <a href={w.appStore} class="btn" rel="noopener">View on the App Store</a>
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Apps -->
+  <section id="apps" class="border-t border-line bg-surface/50" aria-labelledby="apps-title">
+    <div class="wrap py-16 sm:py-24">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="apps-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Things I’ve built</h2>
+      <div class="mt-12 flex flex-col gap-20 sm:gap-28">
+        {apps.map((app, i) => <AppCard app={app} index={i} />)}
+      </div>
+    </div>
+  </section>
 
   <!-- AI -->
   <section id="ai" class="border-t border-line" aria-labelledby="ai-title">
@@ -80,49 +124,6 @@ const { github, linkedin } = site.links;
     </div>
   </section>
 
-  <!-- Apps -->
-  <section id="apps" class="border-t border-line bg-surface/50" aria-labelledby="apps-title">
-    <div class="wrap py-16 sm:py-24">
-      <p class="eyebrow">Selected work</p>
-      <h2 id="apps-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Things I’ve built</h2>
-      <div class="mt-12 flex flex-col gap-20 sm:gap-28">
-        {apps.map((app, i) => <AppCard app={app} index={i} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- Shipped at work -->
-  {work.length > 0 && (
-    <section id="work" class="border-t border-line" aria-labelledby="work-title">
-      <div class="wrap py-16 sm:py-24">
-        <p class="eyebrow">Professional work</p>
-        <h2 id="work-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Shipped at work</h2>
-        <div class:list={['mt-10 grid gap-6', work.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl']}>
-          {work.map((w) => (
-            <article class="lift-card flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 sm:p-8">
-              <p class="eyebrow">{w.company} / {w.years} / {w.role}</p>
-              <h3 class="text-2xl font-extrabold">{w.name}</h3>
-              <p class="text-lg text-muted"><Text text={w.summary} /></p>
-              <ul class="flex flex-col gap-3">
-                {w.points.map((pt) => (
-                  <li class="flex gap-3">
-                    <span aria-hidden="true" class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>
-                    <span><Text text={pt} /></span>
-                  </li>
-                ))}
-              </ul>
-              {w.appStore && (
-                <p class="mt-auto pt-2">
-                  <a href={w.appStore} class="btn" rel="noopener">View on the App Store</a>
-                </p>
-              )}
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
   <!-- About / skills -->
   <section id="about" class="border-t border-line" aria-labelledby="about-title">
     <div class="wrap grid gap-10 py-16 sm:py-24 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
@@ -130,6 +131,7 @@ const { github, linkedin } = site.links;
         <p class="eyebrow">About</p>
         <h2 id="about-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">How I work</h2>
         <p class="mt-5 text-lg text-muted"><Text text={about.paragraph} /></p>
+        {about.personal && <p class="mt-4 text-lg text-muted"><Text text={about.personal} /></p>}
       </div>
       <dl class="grid gap-6 sm:grid-cols-3 md:pt-10">
         {about.skills.filter((g) => g.items.length > 0).map((g) => (
@@ -153,9 +155,7 @@ const { github, linkedin } = site.links;
       <h2 id="contact-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Let’s build something.</h2>
       <p class="mt-8 text-2xl sm:text-5xl font-extrabold break-words">
         {site.email ? (
-          <a href={`mailto:${site.email}`} class="underline decoration-2 underline-offset-[0.2em] hover:decoration-[var(--color-accent)]">
-            {site.email}
-          </a>
+          <EmailLink class="underline decoration-2 underline-offset-[0.2em] hover:decoration-[var(--color-accent)]" />
         ) : (
           <span class="todo">[TODO email]</span>
         )}
