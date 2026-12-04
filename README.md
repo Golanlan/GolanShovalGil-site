@@ -38,6 +38,27 @@ Unknown facts are written as `[TODO …]`. They render highlighted on the page s
 Edit `src/data/cv.ts`. Both `/cv/` and the PDF come from it.
 After merging to `main`, the **CV PDF** Action rebuilds `public/golan-shoval-gil-cv.pdf` and commits it. To regenerate locally: `npm run cv:pdf` (needs `npx playwright install chromium` once).
 
+### Company pages (private)
+
+A short landing page per company you apply to, at `/for/<name>-<random>/`: a "Hello, Acme." hero with why you fit, the 1–3 most relevant work and app cards, and a CV download (a tailored one if you add it). They are not linked from anywhere, carry `noindex` (meta tag and `X-Robots-Tag`), and there is no sitemap, so only people you send the link to find them.
+
+1. `npm run company -- "Acme"` creates `src/content/companies/acme-<random>.json`. The file name is the address; keep the random tail (the build refuses a file without one).
+2. Fill in `company`, `role` (or delete it), `intro`, up to five `fit` points, and pin `work` (by company: Genesys, Belong.life, Bank Hapoalim) and `apps` (by slug: sous, havenwood, plopi).
+3. Optional tailored CV: save it as `public/for/acme-<random>/cv.pdf`. Without it the page offers the main CV.
+4. `npm run check && npm run build`, push to `main`, and send `https://<site>/for/acme-<random>/`.
+
+`src/content/companies/example-co-q7m4xd.json` is a sample to copy from; delete it when you have a real one.
+
+**Visit log.** `functions/for/_middleware.js` (a Cloudflare Pages Function) logs each time a company page is opened or its tailored CV is downloaded: time, page, city and country, browser, and the site the visitor came from. No IP addresses; records expire after a year. Link previews (Slack, LinkedIn, WhatsApp, mail scanners) are logged as "previews", separately from people. See it at `/visits?key=<VISITS_KEY>`. Opening that page once marks the browser as yours, so your own checks are not logged; on another device, add `?me` to a company page once.
+
+One-time setup in the Pages project (**Settings → Bindings / Variables and Secrets**, for Production and Preview):
+
+- KV namespace binding **`VISITS`** (create a namespace, e.g. `golan-site-visits`). Without it pages work normally and nothing is logged.
+- Secret **`VISITS_KEY`**: a long random string. Without it `/visits` is a 404.
+- Optional **`NOTIFY_URL`**: an [ntfy.sh](https://ntfy.sh) topic URL (pick a hard-to-guess topic) to get a phone notification on each visit. Previews do not notify.
+
+Try it locally: `npm run build && npx wrangler@4 pages dev dist --kv VISITS --binding VISITS_KEY=test`, then open http://localhost:8788/visits?key=test.
+
 ## Check before shipping
 
 ```sh
@@ -61,10 +82,12 @@ Cloudflare Pages project `golanshovalgil-site` (https://golanshovalgil-site.page
 
 ```
 src/data/        site.ts, apps.ts, cv.ts      content
-src/components/  AppCard, PhoneFrame, StoreBadges, Text (highlights [TODO])
+src/components/  AppCard, WorkCard, PhoneFrame, StoreBadges, Text (highlights [TODO])
 src/layouts/     Layout.astro                 <html lang dir>, meta, canonical, skip link, header, footer
-src/pages/       index.astro, cv.astro, 404.astro
-scripts/         cv-pdf.mjs, screenshots.mjs, serve.mjs
+src/pages/       index.astro, cv.astro, 404.astro, for/[slug].astro (company pages)
+src/content/     companies/*.json             one file per company page
+functions/       Cloudflare Pages Functions: visit log for /for/*, /visits
+scripts/         cv-pdf.mjs, screenshots.mjs, serve.mjs, new-company.mjs
 ```
 
 Use logical CSS properties (`ps-`, `ms-`, `start-`, `margin-inline`) so a Hebrew RTL version can be added later by flipping `dir` in `site.ts`.

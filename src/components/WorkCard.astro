@@ -1,0 +1,29 @@
+---
+import type { WorkItem } from '../data/work';
+import Text from './Text.astro';
+
+interface Props {
+  item: WorkItem;
+  /** Span both columns (the home page uses item.wide). */
+  wide?: boolean;
+}
+const { item: w, wide = w.wide } = Astro.props;
+---
+<article class:list={['lift-card flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 sm:p-8', wide && 'md:col-span-2']}>
+  <p class="eyebrow">{w.company} / {w.years} / {w.role}</p>
+  <h3 class="text-2xl font-extrabold">{w.name}</h3>
+  <p class="text-lg text-muted"><Text text={w.summary} /></p>
+  <ul class="flex flex-col gap-3">
+    {w.points.map((pt) => (
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>
+        <span><Text text={pt} /></span>
+      </li>
+    ))}
+  </ul>
+  {w.appStore && (
+    <p class="mt-auto pt-2">
+      <a href={w.appStore} class="btn" rel="noopener">View on the App Store</a>
+    </p>
+  )}
+</article>

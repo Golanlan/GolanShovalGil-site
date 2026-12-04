@@ -1,0 +1,107 @@
+---
+// A private landing page per company: /for/<file name>/. Not linked from anywhere,
+// not in search engines (noindex here and an X-Robots-Tag from functions/for/), and
+// visits are logged by functions/for/_middleware.js. Content: src/content/companies/.
+import { existsSync } from 'node:fs';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import AppCard from '../../components/AppCard.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import Text from '../../components/Text.astro';
+import EmailLink from '../../components/EmailLink.astro';
+import { site } from '../../data/site';
+import { apps } from '../../data/apps';
+import { work } from '../../data/work';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('companies');
+  return entries.map((entry) => {
+    // A readable name plus a random tail, so the address cannot be guessed.
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*-[a-z0-9]{6,}$/.test(entry.id)) {
+      throw new Error(`Company file "${entry.id}.json" needs a random tail, e.g. ${entry.id}-k3x9q2.json (npm run company -- "Name")`);
+    }
+    const unknownApps = entry.data.apps.filter((s) => !apps.some((a) => a.slug === s));
+    const unknownWork = entry.data.work.filter((c) => !work.some((w) => w.company === c));
+    if (unknownApps.length || unknownWork.length) {
+      throw new Error(
+        `${entry.id}.json pins something that does not exist: ${[...unknownApps, ...unknownWork].join(', ')}. ` +
+          `Apps: ${apps.map((a) => a.slug).join(', ')}. Work: ${work.map((w) => w.company).join(', ')}.`,
+      );
+    }
+    return { params: { slug: entry.id }, props: { entry } };
+  });
+}
+
+interface Props {
+  entry: CollectionEntry<'companies'>;
+}
+const { entry } = Astro.props;
+const slug = entry.id;
+const c = entry.data;
+const pinnedWork = c.work.map((name) => work.find((w) => w.company === name)!);
+const pinnedApps = c.apps.map((s) => apps.find((a) => a.slug === s)!);
+// A tailored CV is public/for/<slug>/cv.pdf; without one, the main CV.
+const tailored = existsSync(`public/for/${slug}/cv.pdf`);
+const cvHref = tailored ? `/for/${slug}/cv.pdf` : site.cvPdf;
+const cvName = `${site.name.replace(/ /g, '-')}-CV${tailored ? `-${c.company.replace(/[^A-Za-z0-9]+/g, '-')}` : ''}.pdf`;
+const { github, linkedin } = site.links;
+const title = `${site.name} for ${c.company}`;
+const description = `${site.name}, ${site.role}${c.role ? `, on the ${c.role} role at ${c.company}` : `, for ${c.company}`}.`;
+---
+<Layout title={title} description={description} noindex>
+  <section class="hero-bg" aria-labelledby="hero-title"><div class="wrap pt-14 pb-16 sm:pt-24 sm:pb-20">
+    <p class="eyebrow mb-5">{site.name} · {site.role}{c.role && <> · <Text text={c.role} /></>}</p>
+    <h1 id="hero-title" class="max-w-[22ch] text-[2.4rem] leading-[1.08] sm:text-6xl font-extrabold">
+      Hello, <span class="text-accent"><Text text={c.company} /></span>.
+    </h1>
+    <p class="mt-6 max-w-[62ch] text-lg sm:text-xl text-muted"><Text text={c.intro} /></p>
+    {c.fit.length > 0 && (
+      <ul class="mt-8 flex max-w-[62ch] flex-col gap-3" aria-label={`Why I fit ${c.company}`}>
+        {c.fit.map((pt) => (
+          <li class="flex gap-3 text-lg">
+            <span aria-hidden="true" class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"></span>
+            <span><Text text={pt} /></span>
+          </li>
+        ))}
+      </ul>
+    )}
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={cvHref} class="btn btn-primary" download={cvName}>Download my CV</a>
+      {site.email && <EmailLink class="btn" />}
+      {linkedin && <a href={linkedin} class="btn" rel="noopener me">LinkedIn</a>}
+    </div>
+  </div></section>
+
+  {(pinnedWork.length > 0 || pinnedApps.length > 0) && (
+    <section id="relevant" class="border-t border-line bg-surface/50" aria-labelledby="relevant-title">
+      <div class="wrap py-16 sm:py-24">
+        <p class="eyebrow">Picked for {c.company}</p>
+        <h2 id="relevant-title" class="mt-2 text-3xl sm:text-4xl font-extrabold">Most relevant work</h2>
+        {pinnedWork.length > 0 && (
+          <div class:list={['mt-10 grid gap-6', pinnedWork.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl']}>
+            {pinnedWork.map((w) => <WorkCard item={w} wide={pinnedWork.length > 1 && w.wide} />)}
+          </div>
+        )}
+        {pinnedApps.length > 0 && (
+          <div class="mt-16 flex flex-col gap-20 sm:gap-28">
+            {pinnedApps.map((app, i) => <AppCard app={app} index={i} />)}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="border-t border-line bg-ink text-bg dark:bg-surface dark:text-ink" aria-labelledby="next-title">
+    <div class="wrap py-16 sm:py-20">
+      <h2 id="next-title" class="text-3xl sm:text-4xl font-extrabold">Thanks for reading.</h2>
+      <p class="mt-4 max-w-[60ch] text-lg opacity-80">
+        The rest of my work, the full CV and how I build with AI are on the main site.
+      </p>
+      <ul class="mt-8 flex flex-wrap gap-3">
+        <li><a href="/" class="btn">See the full site</a></li>
+        <li><a href={cvHref} class="btn" download={cvName}>Download CV</a></li>
+        {github && <li><a href={github} class="btn" rel="noopener me">GitHub</a></li>}
+      </ul>
+    </div>
+  </section>
+</Layout>

@@ -17,3 +17,6 @@ screenshots/
 
 # OS
 .DS_Store
+
+# wrangler pages dev
+.wrangler/

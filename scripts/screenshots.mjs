@@ -2,7 +2,7 @@
 // horizontal-overflow check (phone layout bugs were the most common issue).
 //   npm run build && npm run shots
 // Output: screenshots/<page>-<width>.png (git-ignored). Exits 1 on overflow.
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir } from 'node:fs/promises';
 import { serveDist, launchBrowser } from './serve.mjs';
 
 const widths = [360, 375, 768, 1280];
@@ -10,6 +10,8 @@ const pages = [
   ['home', '/'],
   ['cv', '/cv/'],
   ['404', '/404.html'],
+  // Private company pages (src/content/companies/).
+  ...(await readdir('dist/for').catch(() => [])).map((slug) => [`for-${slug}`, `/for/${slug}/`]),
 ];
 const schemes = process.argv.includes('--dark') ? ['light', 'dark'] : ['light'];
 

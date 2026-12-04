@@ -11,6 +11,8 @@ import monoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search engines (the per-company pages). */
+  noindex?: boolean;
 }
 
 // Plain text for meta tags: drop the **highlight** markers.
@@ -20,6 +22,7 @@ const {
   description = plainIntro.startsWith('[TODO')
     ? `${site.name}, ${site.role}. Apps, CV and contact.`
     : plainIntro,
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -55,7 +58,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, nofollow, noarchive" /> : <link rel="canonical" href={canonical} />}
     <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

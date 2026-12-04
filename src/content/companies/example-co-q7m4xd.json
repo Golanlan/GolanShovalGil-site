@@ -1,0 +1,12 @@
+{
+  "company": "Example Co",
+  "role": "Senior iOS Engineer",
+  "intro": "This is a sample page to show how a company page looks. Replace it with a real one: you build a **consumer iOS app with an SDK at its core**, and that is exactly what I do every day at Genesys, with **real test coverage** and AI-assisted workflows that a person still reviews.",
+  "fit": [
+    "**Native iOS since 2018**: Swift, SwiftUI and Objective-C, from banking to health to a chat SDK used inside other companies’ apps.",
+    "**Testing is part of the job**: I introduced unit tests at Belong.life and own the nightly end-to-end signal at Genesys.",
+    "**I ship with AI, carefully**: Claude Code in planning, testing and review, with a person approving what goes out."
+  ],
+  "work": ["Genesys", "Belong.life"],
+  "apps": ["sous"]
+}
