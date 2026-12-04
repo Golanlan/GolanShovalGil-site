@@ -51,11 +51,21 @@ A short landing page per company you apply to, at `/for/<name>-<random>/`: a "He
 
 **Visit log.** `functions/_middleware.js` (a Cloudflare Pages Function, run only on the paths in `public/_routes.json`) logs each time a company page is opened, its tailored CV is downloaded, or the main CV is downloaded (credited to the company page it was clicked on, or to "main site"): time, page, city and country, browser, and the site the visitor came from. No IP addresses; records expire after a year. Link previews (Slack, LinkedIn, WhatsApp, mail scanners) are logged as "previews", separately from people. See it at `/visits?key=<VISITS_KEY>`. Opening that page once marks the browser as yours, so your own checks are not logged; on another device, add `?me` to a company page once.
 
-One-time setup in the Pages project (**Settings → Bindings / Variables and Secrets**, for Production and Preview):
+#### Setting up the visit log in Cloudflare (one time)
 
-- KV namespace binding **`VISITS`** (create a namespace, e.g. `golan-site-visits`). Without it pages work normally and nothing is logged.
-- Secret **`VISITS_KEY`**: a long random string. Without it `/visits` is a 404.
-- Optional **`NOTIFY_URL`**: an [ntfy.sh](https://ntfy.sh) topic URL (pick a hard-to-guess topic) to get a phone notification on each visit. Previews do not notify.
+Everything is in the Cloudflare dashboard (https://dash.cloudflare.com), signed in to the account that owns the `golanshovalgil-site` Pages project. Nothing goes in the repo.
+
+1. **Create the storage.** Left menu **Storage & databases → Workers KV → Create instance** (older dashboards: **Create a namespace**). Name it `golan-site-visits` and press **Create**.
+2. **Bind it to the site.** Left menu **Workers & Pages** → `golanshovalgil-site` → **Settings → Bindings → Add → KV namespace**. Variable name `VISITS` (exactly), KV namespace `golan-site-visits`, **Save**. Do it for **Production**; also for **Preview** if you want PR previews to log (the environment switch is at the top of the Settings page).
+3. **Make a key for the visits page.** On your Mac run `openssl rand -hex 24` and copy the result. Keep it somewhere safe (your password manager); it is the only way into `/visits`.
+4. **Add it as a secret.** Same project → **Settings → Variables and Secrets → Add**. Type **Secret**, name `VISITS_KEY`, value: the key from step 3. **Save**.
+5. **Optional phone notifications.** Install the ntfy app, subscribe to a long random topic (e.g. `golan-visits-` plus `openssl rand -hex 6`), then add another variable: type **Text**, name `NOTIFY_URL`, value `https://ntfy.sh/<that topic>`. Anyone who knows the topic can read it, so keep it random. Previews never notify.
+6. **Redeploy.** Bindings and variables only apply to new deployments: **Deployments** tab → the latest production deployment → **⋯ → Retry deployment** (or push anything to `main`).
+7. **Check it.** Open `https://golanshovalgil-site.pages.dev/visits?key=<your key>`. You should see "Company page visits". If it says "Visit logging is not set up", step 2 or 6 is missing; a 404 means the key does not match step 4 (or step 6 is missing). Opening this page marks the browser as yours, so open a company page in a private window to test a real visit, then reload `/visits`.
+
+Without `VISITS` the pages work normally and nothing is logged; without `VISITS_KEY`, `/visits` is a 404.
+
+To change the key later, edit `VISITS_KEY` in step 4 and redeploy (step 6). To wipe the log, delete and recreate the KV namespace (or its keys) in step 1.
 
 Try it locally: `npm run build && npx wrangler@4 pages dev dist --kv VISITS --binding VISITS_KEY=test`, then open http://localhost:8788/visits?key=test.
 
