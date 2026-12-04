@@ -29,7 +29,7 @@ function browserOf(ua) {
   return [br, os].filter(Boolean).join(' on ') || ua.slice(0, 60);
 }
 
-/** One visit record from a request. kind: "page" or "cv". */
+/** One visit record from a request. kind: "page", "cv" (tailored CV) or "maincv" (main CV). */
 export function visitOf(request, slug, kind) {
   const ua = request.headers.get('user-agent') ?? '';
   const bot = !ua || BOT.test(ua);
@@ -59,8 +59,8 @@ export async function saveVisit(env, v) {
 /** Optional push notification: set NOTIFY_URL to an ntfy.sh topic URL (or any URL that takes a text POST). */
 export async function notify(env, v) {
   if (!env.NOTIFY_URL || v.kind === 'preview') return;
-  const what = v.kind === 'cv' ? 'downloaded your CV' : 'opened your page';
-  const body = `${v.slug} ${what}${v.place ? ` from ${v.place}` : ''} (${v.who})`;
+  const what = { page: 'opened its page', cv: 'downloaded its tailored CV', maincv: 'downloaded the main CV' }[v.kind];
+  const body = `${v.slug === 'main site' ? 'Someone on the main site' : v.slug} ${what}${v.place ? ` from ${v.place}` : ''} (${v.who})`;
   await fetch(env.NOTIFY_URL, { method: 'POST', body, headers: { Title: 'Company page visit', Tags: 'eyes' } });
 }
 

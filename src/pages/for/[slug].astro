@@ -1,7 +1,7 @@
 ---
 // A private landing page per company: /for/<file name>/. Not linked from anywhere,
 // not in search engines (noindex here and an X-Robots-Tag from functions/for/), and
-// visits are logged by functions/for/_middleware.js. Content: src/content/companies/.
+// visits are logged by functions/_middleware.js. Content: src/content/companies/.
 import { existsSync } from 'node:fs';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
