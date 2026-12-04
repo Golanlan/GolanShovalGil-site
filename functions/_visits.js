@@ -1,4 +1,4 @@
-// Shared by the visit logger (for/_middleware.js) and the visits page (visits.js).
+// Shared by the visit logger (_middleware.js) and the visits page (visits.js).
 // Pages Functions do not treat files starting with "_" as routes, except _middleware.
 //
 // Storage: the Workers KV namespace bound as VISITS. Each visit is one key whose

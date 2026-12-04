@@ -49,7 +49,7 @@ A short landing page per company you apply to, at `/for/<name>-<random>/`: a "He
 
 `src/content/companies/example-co-q7m4xd.json` is a sample to copy from; delete it when you have a real one.
 
-**Visit log.** `functions/for/_middleware.js` (a Cloudflare Pages Function) logs each time a company page is opened or its tailored CV is downloaded: time, page, city and country, browser, and the site the visitor came from. No IP addresses; records expire after a year. Link previews (Slack, LinkedIn, WhatsApp, mail scanners) are logged as "previews", separately from people. See it at `/visits?key=<VISITS_KEY>`. Opening that page once marks the browser as yours, so your own checks are not logged; on another device, add `?me` to a company page once.
+**Visit log.** `functions/_middleware.js` (a Cloudflare Pages Function, run only on the paths in `public/_routes.json`) logs each time a company page is opened, its tailored CV is downloaded, or the main CV is downloaded (credited to the company page it was clicked on, or to "main site"): time, page, city and country, browser, and the site the visitor came from. No IP addresses; records expire after a year. Link previews (Slack, LinkedIn, WhatsApp, mail scanners) are logged as "previews", separately from people. See it at `/visits?key=<VISITS_KEY>`. Opening that page once marks the browser as yours, so your own checks are not logged; on another device, add `?me` to a company page once.
 
 One-time setup in the Pages project (**Settings → Bindings / Variables and Secrets**, for Production and Preview):
 
@@ -86,7 +86,7 @@ src/components/  AppCard, WorkCard, PhoneFrame, StoreBadges, Text (highlights [T
 src/layouts/     Layout.astro                 <html lang dir>, meta, canonical, skip link, header, footer
 src/pages/       index.astro, cv.astro, 404.astro, for/[slug].astro (company pages)
 src/content/     companies/*.json             one file per company page
-functions/       Cloudflare Pages Functions: visit log for /for/*, /visits
+functions/       Cloudflare Pages Functions: visit log for /for/* and the main CV, /visits
 scripts/         cv-pdf.mjs, screenshots.mjs, serve.mjs, new-company.mjs
 ```
 
