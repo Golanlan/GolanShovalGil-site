@@ -23,6 +23,10 @@ export interface App {
   googlePlay?: string;
   github?: string;
   url?: string; // public web link, if any
+  /** Button text for url, default "Open <name>". */
+  urlLabel?: string;
+  /** Small note next to the url button, e.g. what state the build is in. */
+  urlNote?: string;
   screenshots: { src: ImageMetadata; alt: string }[]; // alt is required
   demoVideo?: string; // YouTube/Vimeo URL, optional
   /** Highlight this app with the animated accent border around its screenshot. */
@@ -62,6 +66,9 @@ export const apps: App[] = [
     platforms: ['web'],
     media: 'browser',
     featured: true,
+    url: 'https://havenwood.mineset-app.workers.dev/',
+    urlLabel: 'Play the demo',
+    urlNote: 'Early demo, still in playtest.',
     screenshots: [
       {
         src: havenwoodGlade,

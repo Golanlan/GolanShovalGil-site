@@ -54,8 +54,9 @@ const shots = app.screenshots.slice(0, browser ? 1 : 4);
     )}
     <StoreBadges name={app.name} appStore={app.appStore} googlePlay={app.googlePlay} github={app.github} />
     {app.url && (
-      <p>
-        <a href={app.url} class="btn" rel="noopener">Open {app.name}</a>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href={app.url} class="btn" rel="noopener">{app.urlLabel ?? `Open ${app.name}`}</a>
+        {app.urlNote && <span class="text-sm text-muted"><Text text={app.urlNote} /></span>}
       </p>
     )}
     {app.demoVideo && (
