@@ -1,0 +1,41 @@
+---
+// A short muted demo clip that plays only while it is on screen.
+// Reduced motion: no autoplay, the poster shows with controls to play it by hand.
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+}
+const { src, poster, label } = Astro.props;
+---
+<video
+  class="demo-video shot-in block h-full w-full object-cover object-top"
+  src={src}
+  poster={poster}
+  aria-label={label}
+  muted
+  loop
+  playsinline
+  preload="none"
+  data-demo
+></video>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-demo]')];
+  if (reduce.matches) {
+    for (const v of videos) v.controls = true;
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => { v.controls = true; });
+          else v.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    for (const v of videos) io.observe(v);
+  }
+</script>
