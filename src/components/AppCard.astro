@@ -67,7 +67,7 @@ const shots = app.screenshots.slice(0, browser ? 1 : 4);
 
   {browser && shots[0] && (
     <div class:list={['frame-in', flip && 'md:order-1', app.featured && 'glow']}>
-      <BrowserFrame src={shots[0].src} alt={shots[0].alt} variant={app.media === 'tablet' ? 'tablet' : 'browser'} />
+      <BrowserFrame src={shots[0].src} alt={shots[0].alt} variant={app.media === 'tablet' ? 'tablet' : 'browser'} clip={app.clip} />
     </div>
   )}
   {!browser && shots.length > 0 && (
@@ -77,8 +77,8 @@ const shots = app.screenshots.slice(0, browser ? 1 : 4);
       aria-label={`${app.name} screenshots`}
       tabindex="0"
     >
-      {shots.map((s) => (
-        <PhoneFrame src={s.src} alt={s.alt} />
+      {shots.map((s, i) => (
+        <PhoneFrame src={s.src} alt={s.alt} clip={i === 0 ? app.clip : undefined} />
       ))}
     </div>
   )}

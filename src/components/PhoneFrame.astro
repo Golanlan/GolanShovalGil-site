@@ -1,17 +1,19 @@
 ---
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import DemoVideo from './DemoVideo.astro';
 
 interface Props {
   src: ImageMetadata;
   alt: string;
   eager?: boolean;
+  clip?: { src: string; poster: string; label: string };
 }
-const { src, alt, eager = false } = Astro.props;
+const { src, alt, eager = false, clip } = Astro.props;
 ---
 <figure class="phone lift">
   <div class="phone-screen">
-    <Picture
+    {clip ? <DemoVideo {...clip} /> : <Picture
       src={src}
       alt={alt}
       formats={['avif', 'webp']}
@@ -20,7 +22,7 @@ const { src, alt, eager = false } = Astro.props;
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       class="shot-in block h-full w-full object-cover object-top"
-    />
+    />}
   </div>
 </figure>
 
@@ -42,7 +44,8 @@ const { src, alt, eager = false } = Astro.props;
     background: var(--color-surface);
   }
   .phone-screen :global(picture),
-  .phone-screen :global(img) {
+  .phone-screen :global(img),
+  .phone-screen :global(video) {
     display: block;
     block-size: 100%;
     inline-size: 100%;

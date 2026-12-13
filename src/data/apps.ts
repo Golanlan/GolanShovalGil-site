@@ -25,6 +25,8 @@ export interface App {
   url?: string; // public web link, if any
   screenshots: { src: ImageMetadata; alt: string }[]; // alt is required
   demoVideo?: string; // YouTube/Vimeo URL, optional
+  /** A short muted clip shown in the first frame instead of the first screenshot (files in public/demos/). */
+  clip?: { src: string; poster: string; label: string };
   /** Highlight this app with the animated accent border around its screenshot. */
   featured?: boolean;
   description?: string; // 2–4 sentences: problem, what I built, result
@@ -43,6 +45,11 @@ export const apps: App[] = [
     stack: ['Swift', 'SwiftUI', 'SwiftData', 'Firebase', 'Sentry'],
     builtWith: ['Cursor', 'Kiro'],
     platforms: ['ios'],
+    clip: {
+      src: '/demos/sous.mp4',
+      poster: '/demos/sous.jpg',
+      label: 'Sous demo: the recipe grid, a chickpea curry recipe, then cooking mode with a 5-minute timer counting down',
+    },
     screenshots: [
       { src: sous1, alt: 'Sous home screen: a Favorites row and a grid of recipe cards with food photos, under a search bar' },
       { src: sous2, alt: 'Sous recipe page for Classic Roasted Chicken: hero photo, prep, cook and total time, servings, and ingredients with an Add to Shopping List button' },
@@ -81,6 +88,11 @@ export const apps: App[] = [
     builtWith: ['Claude Code'],
     platforms: ['web'],
     media: 'tablet',
+    clip: {
+      src: '/demos/plopi.mp4',
+      poster: '/demos/plopi.jpg',
+      label: 'Plopi demo on an iPad: tapping the monster, throwing a creature, marking all five steps, feeding the cake, and hatching a new creature at level 38',
+    },
     screenshots: [
       {
         src: plopiHome,
